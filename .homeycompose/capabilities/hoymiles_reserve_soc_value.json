@@ -1,0 +1,15 @@
+{
+  "type": "number",
+  "title": {
+    "en": "Reserved SOC (replaced by the per-mode tiles)",
+    "nl": "Gereserveerde SOC (vervangen door de tegels per modus)",
+    "de": "Reservierter SOC (ersetzt durch die Kacheln je Modus)"
+  },
+  "units": "%",
+  "insights": false,
+  "decimals": 0,
+  "getable": true,
+  "setable": false,
+  "uiComponent": null,
+  "icon": "/assets/reserve-soc.svg"
+}

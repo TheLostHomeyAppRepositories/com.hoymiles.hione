@@ -1,0 +1,15 @@
+{
+  "type": "number",
+  "title": {
+    "en": "Charge target",
+    "nl": "Laaddoel",
+    "de": "Ladeziel"
+  },
+  "units": "%",
+  "insights": true,
+  "decimals": 0,
+  "getable": true,
+  "setable": false,
+  "uiComponent": "sensor",
+  "icon": "/assets/charge-target.svg"
+}

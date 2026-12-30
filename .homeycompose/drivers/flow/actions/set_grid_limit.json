@@ -1,0 +1,32 @@
+{
+  "title": {
+    "en": "Set grid power limit",
+    "nl": "Stel netvermogensgrens in",
+    "de": "Netzleistungsgrenze einstellen"
+  },
+  "titleFormatted": {
+    "en": "Set grid power limit to [[watts]]W",
+    "nl": "Stel netvermogensgrens in op [[watts]]W",
+    "de": "Netzleistungsgrenze auf [[watts]] W stellen"
+  },
+  "hint": {
+    "en": "Replaced by \"Set Peak Shaving parameters\". Existing Flows keep working.",
+    "nl": "Vervangen door \"Stel Pieksturing-parameters in\". Bestaande flows blijven werken.",
+    "de": "Ersetzt durch \"Parameter für Lastspitzenkappung einstellen\". Bestehende Flows funktionieren weiter."
+  },
+  "deprecated": true,
+  "args": [
+    {
+      "name": "watts",
+      "type": "number",
+      "min": 0,
+      "max": 50000,
+      "step": 100,
+      "title": {
+        "en": "Grid power limit (W)",
+        "nl": "Netvermogensgrens (W)",
+        "de": "Netzleistungsgrenze (W)"
+      }
+    }
+  ]
+}

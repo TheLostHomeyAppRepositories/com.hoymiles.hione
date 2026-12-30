@@ -1,0 +1,12 @@
+{
+  "title": {
+    "en": "The battery !{{still needs|does not need}} charging",
+    "nl": "De accu !{{moet nog laden|hoeft niet te laden}}",
+    "de": "Die Batterie !{{muss noch|muss nicht mehr}} laden"
+  },
+  "hint": {
+    "en": "True while the charge is below what the dear hours still ahead will draw. Put it in front of a Flow that switches to Force Charge: that mode charges TO its target and nothing more, so once the target is met the inverter sits idle and stops taking in surplus solar - only Self-Consumption does that. Without this check a cheap sunny afternoon parks the battery while the sun goes to the grid.",
+    "nl": "Waar zolang de lading onder ligt wat de dure uren die nog komen vragen. Zet dit voor een flow die naar Force Charge schakelt: die modus laadt TOT zijn doel en verder niets, dus zodra dat doel gehaald is staat de omvormer stil en neemt hij geen zonoverschot meer op - dat doet alleen Zelfconsumptie. Zonder deze controle zet een goedkope zonnige middag de accu stil terwijl de zon het net op gaat.",
+    "de": "Wahr, solange die Ladung unter dem liegt, was die noch kommenden teuren Stunden ziehen werden. Setze es vor einen Flow, der in die Zwangsladung schaltet: Dieser Modus lädt BIS zu seinem Ziel und nicht mehr, ist das Ziel erreicht, steht der Wechselrichter also still und nimmt keinen Solarüberschuss mehr auf - das tut nur der Eigenverbrauch. Ohne diese Prüfung parkt ein günstiger sonniger Nachmittag die Batterie, während die Sonne ins Netz geht."
+  }
+}

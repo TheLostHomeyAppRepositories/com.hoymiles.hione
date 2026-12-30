@@ -1,0 +1,12 @@
+{
+  "title": {
+    "en": "Discharging !{{pays|does not pay}}",
+    "nl": "Ontladen !{{loont|loont niet}}",
+    "de": "Entladen !{{lohnt sich|lohnt sich nicht}}"
+  },
+  "hint": {
+    "en": "True when the price is above the discharge floor: what the charge on board cost, or the day's low when that is lower, through the round trip, plus wear and the required margin.",
+    "nl": "Waar als de prijs boven de ontlaaddrempel ligt: wat de lading aan boord kostte, of het dagminimum als dat lager is, door het rendement, plus slijtage en de gevraagde marge.",
+    "de": "Wahr, wenn der Preis über der Entladeschwelle liegt: was die Ladung an Bord gekostet hat, oder das Tagestief, wenn das niedriger ist, über den Wirkungsgrad, plus Verschleiß und die geforderte Marge."
+  }
+}

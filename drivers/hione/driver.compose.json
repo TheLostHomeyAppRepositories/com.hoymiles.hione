@@ -1,0 +1,117 @@
+{
+  "name": {
+    "en": "HiOne Station",
+    "nl": "HiOne Station",
+    "de": "HiOne-Station"
+  },
+  "class": "battery",
+  "capabilities": [
+    "measure_power",
+    "hoymiles_battery_flow",
+    "measure_battery",
+    "measure_current",
+    "measure_voltage",
+    "hoymiles_battery_mode_value",
+    "hoymiles_battery_mode",
+    "hoymiles_reserve_soc_selfuse_value",
+    "hoymiles_reserve_soc_selfuse",
+    "hoymiles_reserve_soc_forcecharge_value",
+    "hoymiles_reserve_soc_forcecharge",
+    "hoymiles_reserve_soc_forcedischarge_value",
+    "hoymiles_reserve_soc_forcedischarge",
+    "hoymiles_max_soc_local_value",
+    "hoymiles_max_soc_local",
+    "hoymiles_min_soc_local_value",
+    "hoymiles_max_charge_power_value",
+    "hoymiles_max_charge_power",
+    "hoymiles_max_discharge_power_value",
+    "hoymiles_max_discharge_power",
+    "hoymiles_price_plan",
+    "hoymiles_price_now",
+    "hoymiles_price_market_now",
+    "hoymiles_price_charge_target",
+    "hoymiles_price_low_today",
+    "hoymiles_price_high_today",
+    "hoymiles_grid_power",
+    "hoymiles_load_power",
+    "hoymiles_smartport_power",
+    "hoymiles_meter_power",
+    "meter_power.charged",
+    "meter_power.discharged",
+    "hoymiles_daily_energy",
+    "hoymiles_monthly_energy",
+    "hoymiles_yearly_energy",
+    "hoymiles_total_energy",
+    "hoymiles_co2_reduction",
+    "hoymiles_profit_today",
+    "hoymiles_profit_total",
+    "hoymiles_cell_spread",
+    "hoymiles_cell_temp_max",
+    "hoymiles_connection_source",
+    "hoymiles_battery_mode_number",
+    "hoymiles_price_buy_moment",
+    "hoymiles_price_sell_moment",
+    "hoymiles_price_discharge_floor",
+    "hoymiles_price_low_ahead",
+    "hoymiles_price_low_ahead_time",
+    "hoymiles_price_charge_cost"
+  ],
+  "capabilitiesOptions": {
+    "measure_power": {
+      "title": {
+        "en": "Battery Power (+ charge / − discharge)",
+        "nl": "Accuvermogen (+ laden / − ontladen)",
+        "de": "Batterieleistung (+ Laden / − Entladen)"
+      }
+    },
+    "measure_battery": {
+      "title": {
+        "en": "Battery State of Charge (%)",
+        "nl": "Batterij laadniveau (%)",
+        "de": "Ladezustand der Batterie (%)"
+      }
+    },
+    "measure_voltage": {
+      "title": {
+        "en": "Battery Voltage",
+        "nl": "Accuspanning",
+        "de": "Batteriespannung"
+      }
+    },
+    "measure_current": {
+      "title": {
+        "en": "Battery Current (+ charge / − discharge)",
+        "nl": "Accustroom (+ laden / − ontladen)",
+        "de": "Batteriestrom (+ Laden / − Entladen)"
+      }
+    },
+    "meter_power.charged": {
+      "title": {
+        "en": "Battery Charged",
+        "nl": "Accu geladen",
+        "de": "Batterie geladen"
+      },
+      "insights": true,
+      "decimals": 2
+    },
+    "meter_power.discharged": {
+      "title": {
+        "en": "Battery Discharged",
+        "nl": "Accu ontladen",
+        "de": "Batterie entladen"
+      },
+      "insights": true,
+      "decimals": 2
+    }
+  },
+  "energy": {
+    "homeBattery": true,
+    "meterPowerImportedCapability": "meter_power.charged",
+    "meterPowerExportedCapability": "meter_power.discharged"
+  },
+  "images": {
+    "small": "/drivers/hione/assets/images/small.png",
+    "large": "/drivers/hione/assets/images/large.png",
+    "xlarge": "/drivers/hione/assets/images/xlarge.png"
+  }
+}

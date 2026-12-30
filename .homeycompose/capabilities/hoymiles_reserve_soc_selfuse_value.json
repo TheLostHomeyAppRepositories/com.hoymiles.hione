@@ -1,0 +1,15 @@
+{
+  "type": "number",
+  "title": {
+    "en": "Reserve Self-Consumption",
+    "nl": "Reserve zelfconsumptie",
+    "de": "Reserve Eigenverbrauch"
+  },
+  "units": "%",
+  "insights": false,
+  "decimals": 0,
+  "getable": true,
+  "setable": false,
+  "uiComponent": "sensor",
+  "icon": "/assets/reserve-soc.svg"
+}

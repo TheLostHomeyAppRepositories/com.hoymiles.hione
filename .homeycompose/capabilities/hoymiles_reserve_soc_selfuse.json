@@ -1,0 +1,17 @@
+{
+  "type": "number",
+  "title": {
+    "en": "Reserved SOC % - Self-Consumption (floor; also charges up to it)",
+    "nl": "Gereserveerde SOC % - Zelfconsumptie (ondergrens; laadt hier ook naartoe)",
+    "de": "Reservierter SOC % - Eigenverbrauch (Untergrenze; lädt auch bis dorthin)"
+  },
+  "min": 0,
+  "max": 100,
+  "step": 5,
+  "decimals": 0,
+  "insights": true,
+  "getable": true,
+  "setable": true,
+  "uiComponent": "slider",
+  "icon": "/assets/reserve-soc.svg"
+}

@@ -1,0 +1,20 @@
+{
+  "type": "number",
+  "title": {
+    "en": "Discharge floor",
+    "nl": "Ontlaadvloer",
+    "de": "Entladeschwelle"
+  },
+  "desc": {
+    "en": "The price from which discharging pays right now. For the charge on board it is what that charge cost (tracked while charging: the grid at the all-in price, the sun at the export price it gave up) divided by the round-trip efficiency, plus wear and margin. For charge still to be bought it is the day's lowest price (or tomorrow's, when lower) worked out the same way. The lower of the two counts while there is charge above the discharge floor. Selling to the grid also has to clear the export penalty on top of this.",
+    "nl": "De prijs vanaf waar ontladen nu loont. Voor de lading aan boord is dat wat die lading kostte (bijgehouden tijdens het laden: net tegen de all-in prijs, zon tegen de gemiste terugleverprijs) gedeeld door het rendement, plus slijtage en marge. Voor lading die nog gekocht moet worden is het de laagste prijs van vandaag (of morgen, als die lager is), op dezelfde manier gerekend. Zolang er lading boven de ontlaadgrens is, telt de laagste van de twee. Verkopen aan het net moet daarbovenop ook de terugleverkorting goedmaken.",
+    "de": "Der Preis, ab dem sich Entladen jetzt lohnt. Für die Ladung an Bord ist es, was diese Ladung gekostet hat (beim Laden erfasst: Netz zum Gesamtpreis, Sonne zum entgangenen Einspeisepreis), geteilt durch den Wirkungsgrad, plus Verschleiß und Marge. Für noch zu kaufende Ladung ist es der niedrigste Preis des Tages (oder von morgen, wenn niedriger), genauso gerechnet. Solange Ladung über der Entladegrenze ist, gilt der niedrigere der beiden. Beim Verkauf ins Netz muss zusätzlich der Einspeiseabschlag gedeckt sein."
+  },
+  "units": "ct/kWh",
+  "insights": true,
+  "decimals": 1,
+  "getable": true,
+  "setable": false,
+  "uiComponent": "sensor",
+  "icon": "/assets/price-plan.svg"
+}

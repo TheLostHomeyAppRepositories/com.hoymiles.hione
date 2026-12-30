@@ -1,0 +1,17 @@
+{
+  "type": "number",
+  "title": {
+    "en": "Reserved SOC % - Force Charge (charge target)",
+    "nl": "Gereserveerde SOC % - Force Charge (laaddoel)",
+    "de": "Reservierter SOC % - Zwangsladung (Ladeziel)"
+  },
+  "min": 0,
+  "max": 100,
+  "step": 5,
+  "decimals": 0,
+  "insights": true,
+  "getable": true,
+  "setable": true,
+  "uiComponent": "slider",
+  "icon": "/assets/reserve-soc.svg"
+}

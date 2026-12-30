@@ -3,7 +3,6 @@ node_modules/
 
 # Homey build artifacts
 .homeybuild/
-*.homeycompose
 
 # Secrets and credentials.
 # env.json is Homey's standard file for app secrets (API keys etc.) — it is read

@@ -1,0 +1,123 @@
+{
+  "title": {
+    "en": "Set Time of Use period",
+    "nl": "Stel Time of Use periode in",
+    "de": "Zeitfenster für die Zeitsteuerung einstellen"
+  },
+  "titleFormatted": {
+    "en": "Time of Use: charge [[charge_from]]–[[charge_to]] at [[charge_power]]% to [[charge_soc]]%, discharge [[discharge_from]]–[[discharge_to]] at [[discharge_power]]% to [[discharge_soc]]%",
+    "nl": "Time of Use: laden [[charge_from]]–[[charge_to]] op [[charge_power]]% tot [[charge_soc]]%, ontladen [[discharge_from]]–[[discharge_to]] op [[discharge_power]]% tot [[discharge_soc]]%",
+    "de": "Zeitsteuerung: laden [[charge_from]]–[[charge_to]] mit [[charge_power]] % bis [[charge_soc]] %, entladen [[discharge_from]]–[[discharge_to]] mit [[discharge_power]] % bis [[discharge_soc]] %"
+  },
+  "hint": {
+    "en": "Relevant for: Time of Use (mode 8). Sets a single Time of Use charge/discharge period and activates Time of Use mode. Times in HH:MM. For multi-period schedules use the S-Miles app. Cloud connection required.",
+    "nl": "Relevant voor: Time of Use (modus 8). Stelt één Time of Use laad/ontlaadperiode in en activeert de Time of Use-modus. Tijden in UU:MM. Voor schema's met meerdere periodes gebruik je de S-Miles app. Cloudverbinding vereist.",
+    "de": "Relevant für: Zeitsteuerung (Modus 8). Stellt ein einzelnes Lade-/Entladefenster ein und aktiviert die Zeitsteuerung. Zeiten in HH:MM. Für Pläne mit mehreren Fenstern nimm die S-Miles-App. Cloud-Verbindung erforderlich."
+  },
+  "args": [
+    {
+      "name": "charge_from",
+      "type": "text",
+      "title": {
+        "en": "Charge from (HH:MM)",
+        "nl": "Laden vanaf (UU:MM)",
+        "de": "Laden ab (HH:MM)"
+      },
+      "placeholder": {
+        "en": "10:00",
+        "nl": "10:00",
+        "de": "10:00"
+      }
+    },
+    {
+      "name": "charge_to",
+      "type": "text",
+      "title": {
+        "en": "Charge until (HH:MM)",
+        "nl": "Laden tot (UU:MM)",
+        "de": "Laden bis (HH:MM)"
+      },
+      "placeholder": {
+        "en": "17:00",
+        "nl": "17:00",
+        "de": "17:00"
+      }
+    },
+    {
+      "name": "charge_power",
+      "type": "number",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "title": {
+        "en": "Charge power (%)",
+        "nl": "Laadvermogen (%)",
+        "de": "Ladeleistung (%)"
+      }
+    },
+    {
+      "name": "charge_soc",
+      "type": "number",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "title": {
+        "en": "Charge up to SOC (%)",
+        "nl": "Laden tot SOC (%)",
+        "de": "Laden bis SOC (%)"
+      }
+    },
+    {
+      "name": "discharge_from",
+      "type": "text",
+      "title": {
+        "en": "Discharge from (HH:MM)",
+        "nl": "Ontladen vanaf (UU:MM)",
+        "de": "Entladen ab (HH:MM)"
+      },
+      "placeholder": {
+        "en": "17:01",
+        "nl": "17:01",
+        "de": "17:01"
+      }
+    },
+    {
+      "name": "discharge_to",
+      "type": "text",
+      "title": {
+        "en": "Discharge until (HH:MM)",
+        "nl": "Ontladen tot (UU:MM)",
+        "de": "Entladen bis (HH:MM)"
+      },
+      "placeholder": {
+        "en": "22:00",
+        "nl": "22:00",
+        "de": "22:00"
+      }
+    },
+    {
+      "name": "discharge_power",
+      "type": "number",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "title": {
+        "en": "Discharge power (%)",
+        "nl": "Ontlaadvermogen (%)",
+        "de": "Entladeleistung (%)"
+      }
+    },
+    {
+      "name": "discharge_soc",
+      "type": "number",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "title": {
+        "en": "Discharge down to SOC (%)",
+        "nl": "Ontladen tot SOC (%)",
+        "de": "Entladen bis SOC (%)"
+      }
+    }
+  ]
+}

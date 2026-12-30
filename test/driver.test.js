@@ -123,3 +123,14 @@ test('the cheapest-quarter cards ask the device, and the trigger keeps quiet on 
   const failing = battery({}, { priceIsCheapestQuarter: async () => { throw new Error('no_prices'); } });
   assert.equal(await run('trigger', 'price_cheapest_quarters_start', { device: failing, count: 4, time: '07:00' }, { from: 0 }), false);
 });
+
+test('a charge is needed more than two percent below the target, and never without a buy moment ahead', async () => {
+  const { run } = await driver();
+  const needed = (soc, answer) => run('condition', 'price_charge_needed', {
+    device: battery({ measure_battery: soc }, { getPricePlan: async () => answer }),
+  });
+  assert.equal(await needed(59, { chargeTarget: 62 }), true);
+  assert.equal(await needed(60, { chargeTarget: 62 }), false);
+  // The reserve sits above the charge: a level to show, not one to buy up to.
+  assert.equal(await needed(20, { chargeTarget: 30, targetIsCurrent: true }), false);
+});

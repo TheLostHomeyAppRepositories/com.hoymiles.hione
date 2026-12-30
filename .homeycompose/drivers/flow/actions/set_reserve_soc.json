@@ -1,0 +1,32 @@
+{
+  "title": {
+    "en": "Set reserve SOC",
+    "nl": "Stel reserve laadniveau in",
+    "de": "Reserve-SOC einstellen"
+  },
+  "titleFormatted": {
+    "en": "Set reserve SOC to [[soc]]%",
+    "nl": "Stel reserve laadniveau in op [[soc]]%",
+    "de": "Reserve-SOC auf [[soc]] % stellen"
+  },
+  "hint": {
+    "en": "Replaced by \"Set reserve SOC of a specific mode\". Existing Flows keep working.",
+    "nl": "Vervangen door \"Stel reserve laadniveau van een specifieke modus in\". Bestaande flows blijven werken.",
+    "de": "Ersetzt durch \"Reserve-SOC eines bestimmten Modus einstellen\". Bestehende Flows funktionieren weiter."
+  },
+  "deprecated": true,
+  "args": [
+    {
+      "name": "soc",
+      "type": "number",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "title": {
+        "en": "Reserve SOC (%)",
+        "nl": "Reserve laadniveau (%)",
+        "de": "Reserve-SOC (%)"
+      }
+    }
+  ]
+}

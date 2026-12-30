@@ -1,0 +1,15 @@
+{
+  "type": "number",
+  "title": {
+    "en": "Max charge power",
+    "nl": "Max laadvermogen",
+    "de": "Max. Ladeleistung"
+  },
+  "units": "%",
+  "insights": false,
+  "decimals": 0,
+  "getable": true,
+  "setable": false,
+  "uiComponent": "sensor",
+  "icon": "/assets/charge-power.svg"
+}

@@ -1,0 +1,43 @@
+{
+  "title": {
+    "en": "Start selling down to a level",
+    "nl": "Start verkopen tot een niveau",
+    "de": "Verkaufen bis zu einem Stand starten"
+  },
+  "titleFormatted": {
+    "en": "Start selling down to [[soc]]% at [[power]]% power",
+    "nl": "Start verkopen tot [[soc]]% op [[power]]% vermogen",
+    "de": "Verkaufen bis [[soc]] % mit [[power]] % Leistung starten"
+  },
+  "hint": {
+    "en": "Force Discharge down to the level you name, at the power you name. The app sets the Force Discharge floor first, then the power, and only then switches the mode, waiting for each step - so a sale never runs past an older, lower floor or starts at an old rate. Written locally over Modbus; needs a connection to the stick. 32% is about 5.1 kW, 20% about 3.2 kW.",
+    "nl": "Force Discharge tot het niveau dat je noemt, op het vermogen dat je noemt. De app zet eerst de ondergrens voor Force Discharge, dan het vermogen en pas dan de modus, en wacht telkens tot de stap gelukt is - zo loopt een verkoop nooit door tot een oudere, lagere grens en begint hij nooit op een oud vermogen. Wordt lokaal via Modbus geschreven; vereist een verbinding met de stick. 32% is ongeveer 5,1 kW, 20% ongeveer 3,2 kW.",
+    "de": "Zwangsentladung bis zum genannten Stand, mit der genannten Leistung. Die App stellt zuerst die Untergrenze der Zwangsentladung ein, dann die Leistung und schaltet erst dann den Modus um, wobei sie auf jeden Schritt wartet - so läuft ein Verkauf nie über eine ältere, niedrigere Untergrenze hinaus oder startet mit einer alten Leistung. Wird lokal über Modbus geschrieben; braucht eine Verbindung zum Stick. 32 % sind etwa 5,1 kW, 20 % etwa 3,2 kW."
+  },
+  "args": [
+    {
+      "name": "soc",
+      "type": "number",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "title": {
+        "en": "Sell down to (%)",
+        "nl": "Verkopen tot (%)",
+        "de": "Verkaufen bis (%)"
+      }
+    },
+    {
+      "name": "power",
+      "type": "number",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "title": {
+        "en": "Power (% of 16 kW)",
+        "nl": "Vermogen (% van 16 kW)",
+        "de": "Leistung (% von 16 kW)"
+      }
+    }
+  ]
+}

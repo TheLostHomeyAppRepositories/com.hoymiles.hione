@@ -1,0 +1,17 @@
+{
+  "type": "number",
+  "title": {
+    "en": "Reserved SOC % (replaced by the per-mode sliders)",
+    "nl": "Gereserveerde SOC % (vervangen door de schuiven per modus)",
+    "de": "Reservierter SOC % (ersetzt durch die Regler je Modus)"
+  },
+  "min": 0,
+  "max": 100,
+  "step": 1,
+  "decimals": 0,
+  "insights": true,
+  "getable": true,
+  "setable": true,
+  "uiComponent": null,
+  "icon": "/assets/reserve-soc.svg"
+}

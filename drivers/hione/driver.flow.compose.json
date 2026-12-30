@@ -1,0 +1,149 @@
+{
+  "triggers": [
+    {
+      "$extends": "battery_mode_changed"
+    },
+    {
+      "$extends": "battery_held"
+    },
+    {
+      "$extends": "price_moment_started"
+    },
+    {
+      "$extends": "price_moment_ended"
+    },
+    {
+      "$extends": "price_cheapest_quarters_start"
+    }
+  ],
+  "conditions": [
+    {
+      "$extends": "battery_mode_is"
+    },
+    {
+      "$extends": "battery_charging"
+    },
+    {
+      "$extends": "battery_idle"
+    },
+    {
+      "$extends": "battery_discharging"
+    },
+    {
+      "$extends": "grid_importing"
+    },
+    {
+      "$extends": "connection_is_local"
+    },
+    {
+      "$extends": "price_is_buy_moment"
+    },
+    {
+      "$extends": "price_discharge_pays"
+    },
+    {
+      "$extends": "price_is_sell_moment"
+    },
+    {
+      "$extends": "price_spread_pays"
+    },
+    {
+      "$extends": "price_charge_needed"
+    },
+    {
+      "$extends": "price_is_peak_hour"
+    },
+    {
+      "$extends": "price_cheaper_refill_ahead"
+    },
+    {
+      "$extends": "price_hold_now"
+    },
+    {
+      "$extends": "other_battery_charging"
+    },
+    {
+      "$extends": "other_battery_discharging"
+    },
+    {
+      "$extends": "price_is_cheapest_quarters_until"
+    },
+    {
+      "$extends": "price_is_cheapest_for_energy"
+    }
+  ],
+  "actions": [
+    {
+      "$extends": "set_battery_mode"
+    },
+    {
+      "$extends": "set_reserve_soc"
+    },
+    {
+      "$extends": "set_reserve_soc_for_mode"
+    },
+    {
+      "$extends": "set_peak_shaving"
+    },
+    {
+      "$extends": "set_relay"
+    },
+    {
+      "$extends": "set_max_power"
+    },
+    {
+      "$extends": "set_max_charge_power"
+    },
+    {
+      "$extends": "set_max_discharge_power"
+    },
+    {
+      "$extends": "set_charge_limit_local"
+    },
+    {
+      "$extends": "set_max_soc_local"
+    },
+    {
+      "$extends": "set_discharge_limit_local"
+    },
+    {
+      "$extends": "set_max_soc"
+    },
+    {
+      "$extends": "set_grid_limit"
+    },
+    {
+      "$extends": "set_tou_period"
+    },
+    {
+      "$extends": "set_power_limit"
+    },
+    {
+      "$extends": "set_inverter_state"
+    },
+    {
+      "$extends": "hold_battery"
+    },
+    {
+      "$extends": "start_charging"
+    },
+    {
+      "$extends": "start_charging_to_plan"
+    },
+    {
+      "$extends": "start_selling"
+    },
+    {
+      "$extends": "stop_to_selfuse"
+    },
+    {
+      "$extends": "fetch_alarms"
+    },
+    {
+      "$extends": "charge_to_plan"
+    },
+    {
+      "$extends": "report_other_battery"
+    }
+  ]
+}

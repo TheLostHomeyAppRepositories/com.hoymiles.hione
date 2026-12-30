@@ -1,0 +1,12 @@
+{
+  "title": {
+    "en": "It !{{is|is not}} a buy moment",
+    "nl": "Het !{{is|is geen}} koopmoment",
+    "de": "Es !{{ist|ist kein}} Kaufmoment"
+  },
+  "hint": {
+    "en": "True when buying now pays: no meaningfully cheaper slot comes before the next dear stretch, and that stretch - up to the next cheaper refill, across midnight if need be - holds a price that covers the round trip, wear and margin. Never true in a slot dear enough to discharge into.",
+    "nl": "Waar als nu inkopen loont: vóór de volgende dure periode komt geen noemenswaardig goedkoper kwartier, en die periode - tot de volgende goedkopere herlaadkans, zo nodig over middernacht heen - bevat een prijs die heen- en terugreis, slijtage en marge dekt. Nooit waar in een kwartier dat duur genoeg is om te ontladen.",
+    "de": "Wahr, wenn sich Kaufen jetzt lohnt: Vor der nächsten teuren Strecke kommt keine nennenswert günstigere Viertelstunde, und diese Strecke - bis zur nächsten günstigeren Nachladung, notfalls über Mitternacht hinweg - enthält einen Preis, der Hin- und Rückweg, Verschleiß und Marge deckt. Nie wahr in einer Viertelstunde, die teuer genug zum Entladen ist."
+  }
+}

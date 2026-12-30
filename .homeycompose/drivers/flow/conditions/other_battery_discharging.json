@@ -1,0 +1,12 @@
+{
+  "title": {
+    "en": "Another battery !{{is|is not}} discharging",
+    "nl": "Een andere accu !{{ontlaadt|ontlaadt niet}}",
+    "de": "Eine andere Batterie !{{entlädt|entlädt nicht}}"
+  },
+  "hint": {
+    "en": "True while a Flow has recently reported another battery on this meter as discharging. Charging this battery from that export just moves energy between batteries and loses a little on the way.",
+    "nl": "Waar zolang een flow kort geleden heeft gemeld dat een andere accu op deze meter aan het ontladen is. Deze accu daaruit laden verplaatst alleen energie tussen accu's en verliest onderweg een deel.",
+    "de": "Wahr, solange ein Flow kürzlich gemeldet hat, dass eine andere Batterie an diesem Zähler entlädt. Diese Batterie aus dieser Einspeisung zu laden verschiebt nur Energie zwischen Batterien und verliert unterwegs ein wenig."
+  }
+}

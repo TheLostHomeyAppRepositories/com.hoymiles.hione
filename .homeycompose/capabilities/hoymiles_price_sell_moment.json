@@ -1,0 +1,23 @@
+{
+  "type": "boolean",
+  "title": {
+    "en": "Sell moment",
+    "nl": "Verkoopmoment",
+    "de": "Verkaufsmoment"
+  },
+  "insights": true,
+  "insightsTitleTrue": {
+    "en": "Sell moment started",
+    "nl": "Verkoopmoment begonnen",
+    "de": "Verkaufsmoment begonnen"
+  },
+  "insightsTitleFalse": {
+    "en": "Sell moment ended",
+    "nl": "Verkoopmoment afgelopen",
+    "de": "Verkaufsmoment beendet"
+  },
+  "getable": true,
+  "setable": false,
+  "uiComponent": null,
+  "icon": "/assets/price-high.svg"
+}

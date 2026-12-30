@@ -1,0 +1,12 @@
+{
+  "title": {
+    "en": "Stop charging or selling, back to Self-Consumption",
+    "nl": "Stop laden of verkopen, terug naar Zelfconsumptie",
+    "de": "Laden oder Verkaufen stoppen, zurück zum Eigenverbrauch"
+  },
+  "hint": {
+    "en": "Sets the Force Charge power to 0 and switches to Self-Consumption, in that order. The zero keeps a later switch back into Force Charge from resuming at the old rate. Without a local connection only the mode is switched, through the cloud.",
+    "nl": "Zet het Force Charge-vermogen op 0 en schakelt naar Zelfconsumptie, in die volgorde. De nul voorkomt dat een latere switch terug naar Force Charge op het oude vermogen verdergaat. Zonder lokale verbinding wordt alleen de modus geschakeld, via de cloud.",
+    "de": "Stellt die Leistung der Zwangsladung auf 0 und schaltet in den Eigenverbrauch, in dieser Reihenfolge. Die Null verhindert, dass ein späterer Wechsel zurück in die Zwangsladung mit der alten Leistung weitermacht. Ohne lokale Verbindung wird nur der Modus umgeschaltet, über die Cloud."
+  }
+}

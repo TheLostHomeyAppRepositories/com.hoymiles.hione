@@ -22,7 +22,7 @@ git grep -nEi '(api[_-]?key|token|password|secret)\s*[:=]\s*["'\''][^"'\'' ]{8,}
 
 Known false positives: `drivers/hione/pair/login_credentials.html` (by file
 name) and the translated `password: 'Wachtwoord'`-style labels in that file and
-`settings/index.html`. Anything else is worth a look.
+`settings/i18n.js`. Anything else is worth a look.
 
 If the GitHub MCP tools are available, also read the latest run of the
 "Security scan" workflow and the open Dependabot / code-scanning alerts.

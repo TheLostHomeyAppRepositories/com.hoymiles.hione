@@ -1,0 +1,13 @@
+{
+  "title": {
+    "en": "Today's spread !{{pays|does not pay}}",
+    "nl": "De dagspreiding !{{loont|loont niet}}",
+    "de": "Die heutige Preisspanne !{{lohnt sich|lohnt sich nicht}}"
+  },
+  "hint": {
+    "en": "Replaced by \"It is a buy moment\" and \"Discharging pays\", which look across midnight and know what the charge on board cost. Existing Flows keep working.",
+    "nl": "Vervangen door \"Het is koopmoment\" en \"Ontladen loont\", die over middernacht kijken en weten wat de lading aan boord kostte. Bestaande flows blijven werken.",
+    "de": "Ersetzt durch \"Es ist Kaufmoment\" und \"Entladen lohnt sich\", die über Mitternacht hinaus schauen und wissen, was die Ladung an Bord gekostet hat. Bestehende Flows funktionieren weiter."
+  },
+  "deprecated": true
+}

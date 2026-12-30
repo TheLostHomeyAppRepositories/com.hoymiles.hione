@@ -1,0 +1,14 @@
+{
+  "type": "number",
+  "title": {
+    "en": "Battery charged (retired)",
+    "nl": "Accu geladen (vervallen)",
+    "de": "Batterie geladen (abgelöst)"
+  },
+  "units": "kWh",
+  "insights": false,
+  "decimals": 1,
+  "getable": true,
+  "setable": false,
+  "uiComponent": null
+}

@@ -1,0 +1,12 @@
+{
+  "title": {
+    "en": "Hold the battery at its current charge",
+    "nl": "Houd de accu vast op het huidige niveau",
+    "de": "Batterie auf dem aktuellen Ladestand halten"
+  },
+  "hint": {
+    "en": "Sets the Self-Consumption reserve to the charge already on board, so the battery neither discharges nor charges. Use this to save energy for a dearer hour: parking the reserve at 100% would instead buy energy from the grid at the current price, because in Self-Consumption the inverter charges up to the reserve as well. Does nothing while Force Charge runs: that mode charges to its own target, so there is nothing to hold.",
+    "nl": "Zet de reserve voor Zelfconsumptie op de lading die er al in zit, zodat de accu niet ontlaadt en ook niet laadt. Gebruik dit om energie te bewaren voor een duurder uur: de reserve op 100% parkeren zou juist stroom uit het net kopen tegen de prijs van dit moment, omdat de omvormer in Zelfconsumptie ook naar de reserve toe laadt. Doet niets zolang Force Charge loopt: die laadt naar zijn eigen doel, dus er valt niets vast te houden.",
+    "de": "Stellt die Eigenverbrauchs-Reserve auf die Ladung, die schon an Bord ist, sodass die Batterie weder entlädt noch lädt. Damit sparst du Energie für eine teurere Stunde auf: Die Reserve auf 100 % zu parken würde stattdessen Energie zum aktuellen Preis aus dem Netz kaufen, weil der Wechselrichter im Eigenverbrauch auch bis zur Reserve auflädt. Tut nichts, solange die Zwangsladung läuft: Dieser Modus lädt bis zu seinem eigenen Ziel, es gibt also nichts zu halten."
+  }
+}

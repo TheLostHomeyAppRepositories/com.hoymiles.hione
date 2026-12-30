@@ -1,0 +1,95 @@
+{
+  "type": "enum",
+  "title": {
+    "en": "Battery Mode",
+    "nl": "Batterijmodus",
+    "de": "Batteriemodus"
+  },
+  "values": [
+    {
+      "id": "0",
+      "title": {
+        "en": "— choose a mode —",
+        "nl": "— kies een modus —",
+        "de": "— Modus wählen —"
+      }
+    },
+    {
+      "id": "1",
+      "title": {
+        "en": "Self-Consumption",
+        "nl": "Eigen verbruik",
+        "de": "Eigenverbrauch"
+      }
+    },
+    {
+      "id": "2",
+      "title": {
+        "en": "Economy",
+        "nl": "Economie",
+        "de": "Sparmodus"
+      }
+    },
+    {
+      "id": "3",
+      "title": {
+        "en": "Backup",
+        "nl": "Noodstroom",
+        "de": "Backup"
+      }
+    },
+    {
+      "id": "4",
+      "title": {
+        "en": "Off-Grid",
+        "nl": "Off-Grid",
+        "de": "Inselbetrieb"
+      }
+    },
+    {
+      "id": "5",
+      "title": {
+        "en": "Force Charge",
+        "nl": "Force Charge (geforceerd laden)",
+        "de": "Zwangsladung"
+      }
+    },
+    {
+      "id": "6",
+      "title": {
+        "en": "Force Discharge",
+        "nl": "Force Discharge (geforceerd ontladen)",
+        "de": "Zwangsentladung"
+      }
+    },
+    {
+      "id": "7",
+      "title": {
+        "en": "Peak Shaving",
+        "nl": "Pieksturing",
+        "de": "Lastspitzenkappung"
+      }
+    },
+    {
+      "id": "8",
+      "title": {
+        "en": "Time of Use",
+        "nl": "Tijdafhankelijk",
+        "de": "Zeitsteuerung"
+      }
+    },
+    {
+      "id": "9",
+      "title": {
+        "en": "AI Mode",
+        "nl": "AI-modus",
+        "de": "KI-Modus"
+      }
+    }
+  ],
+  "insights": false,
+  "getable": true,
+  "setable": true,
+  "uiComponent": "picker",
+  "icon": "/assets/battery.svg"
+}

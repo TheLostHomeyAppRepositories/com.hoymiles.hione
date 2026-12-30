@@ -1,0 +1,14 @@
+{
+  "type": "number",
+  "title": {
+    "en": "Savings Today",
+    "nl": "Besparing vandaag",
+    "de": "Ersparnis heute"
+  },
+  "insights": true,
+  "decimals": 2,
+  "getable": true,
+  "setable": false,
+  "uiComponent": "sensor",
+  "icon": "/assets/savings.svg"
+}

@@ -1,0 +1,46 @@
+{
+  "title": {
+    "en": "Report that another battery is ...",
+    "nl": "Meld dat een andere accu ...",
+    "de": "Melden, dass eine andere Batterie ..."
+  },
+  "titleFormatted": {
+    "en": "Report that another battery is [[state]]",
+    "nl": "Meld dat een andere accu [[state]]",
+    "de": "Melden, dass eine andere Batterie [[state]]"
+  },
+  "hint": {
+    "en": "This app only sees its own devices, so it cannot tell what other batteries on the same meter are doing. Call this from a Flow while the state holds — once a minute is fine. The report expires by itself after three minutes, so a disabled Flow or a restart opens the guards again instead of holding this battery back forever.",
+    "nl": "Deze app ziet alleen zijn eigen apparaten en weet dus niet wat andere accu's op dezelfde meter doen. Roep dit aan vanuit een flow zolang de toestand geldt — één keer per minuut is genoeg. De melding vervalt na drie minuten vanzelf, zodat een uitgezette flow of een herstart de remmen weer opent in plaats van deze accu eeuwig tegen te houden.",
+    "de": "Diese App sieht nur ihre eigenen Geräte und kann daher nicht wissen, was andere Batterien am selben Zähler tun. Rufe dies aus einem Flow auf, solange der Zustand anhält — einmal pro Minute genügt. Die Meldung läuft nach drei Minuten von selbst ab, sodass ein deaktivierter Flow oder ein Neustart die Sperren wieder öffnet, statt diese Batterie für immer zurückzuhalten."
+  },
+  "args": [
+    {
+      "name": "state",
+      "type": "dropdown",
+      "title": {
+        "en": "State",
+        "nl": "Toestand",
+        "de": "Zustand"
+      },
+      "values": [
+        {
+          "id": "charging",
+          "title": {
+            "en": "charging",
+            "nl": "laadt",
+            "de": "lädt"
+          }
+        },
+        {
+          "id": "discharging",
+          "title": {
+            "en": "discharging",
+            "nl": "ontlaadt",
+            "de": "entlädt"
+          }
+        }
+      ]
+    }
+  ]
+}

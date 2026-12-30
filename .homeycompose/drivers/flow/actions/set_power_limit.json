@@ -1,0 +1,32 @@
+{
+  "title": {
+    "en": "Set power limit (local)",
+    "nl": "Stel vermogenslimiet in (lokaal)",
+    "de": "Leistungsgrenze einstellen (lokal)"
+  },
+  "titleFormatted": {
+    "en": "Limit inverter output to [[limit]]%",
+    "nl": "Beperk omvormervermogen tot [[limit]]%",
+    "de": "Wechselrichterleistung auf [[limit]] % begrenzen"
+  },
+  "hint": {
+    "en": "Not supported by the HiOne: its DTS-WL-G3 stick does not answer these commands. For Hoymiles microinverters use the app \"Hoymiles Wi-Fi Solar Panel\" (local) or es.ardbol.smiles on GitHub (power limit through the cloud).",
+    "nl": "Werkt niet op de HiOne: de DTS-WL-G3-stick reageert niet op deze opdrachten. Voor Hoymiles-micro-omvormers: de app \"Hoymiles Wi-Fi Solar Panel\" (lokaal) of es.ardbol.smiles op GitHub (vermogenslimiet via de cloud).",
+    "de": "Von der HiOne nicht unterstützt: der DTS-WL-G3-Stick beantwortet diese Befehle nicht. Für Hoymiles-Mikrowechselrichter die App \"Hoymiles Wi-Fi Solar Panel\" (lokal) oder es.ardbol.smiles auf GitHub (Leistungsgrenze über die Cloud)."
+  },
+  "deprecated": true,
+  "args": [
+    {
+      "name": "limit",
+      "type": "number",
+      "min": 2,
+      "max": 100,
+      "step": 1,
+      "title": {
+        "en": "Power limit (%)",
+        "nl": "Vermogenslimiet (%)",
+        "de": "Leistungsgrenze (%)"
+      }
+    }
+  ]
+}

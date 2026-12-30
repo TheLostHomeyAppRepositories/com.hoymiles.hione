@@ -4,6 +4,9 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 
 const FrankPrices = require('../lib/FrankPrices');
+const PriceClock = require('../lib/prices/PriceClock');
+const PricePlanner = require('../lib/prices/PricePlanner');
+const SlotJudge = require('../lib/prices/SlotJudge');
 const ChargeCost = require('../lib/ChargeCost');
 
 const HOUR = 3600 * 1000;
@@ -36,7 +39,7 @@ function day(base, overrides) {
 /** A price source that serves `days` instead of the network. */
 function source(days, options = {}) {
   const prices = new FrankPrices({ fallbackEndpoint: null, ...options });
-  prices._fetch = async (date) => {
+  prices.source._fetch = async (date) => {
     if (!days[date]) throw new Error('no prices returned');
     return days[date];
   };
@@ -166,16 +169,16 @@ test('without charge on board every verdict is the one a single floor gives', as
       assert.equal(curve.onBoardFloor, null);
 
       // The verdicts of before: one floor for every slot, tomorrow unranked.
-      const settings = { ...FrankPrices.DEFAULTS, ...options };
+      const settings = { ...PricePlanner.DEFAULTS, ...options };
       const tomorrow = dayName === 'tomorrow';
       const rows = tomorrow ? quarters(NEXT, TOMORROW_PRICES) : quarters(DAY, TODAY_PRICES);
       const timeline = tomorrow ? rows : rows.concat(quarters(NEXT, TOMORROW_PRICES));
       if (tomorrow) settings.usableKwh = undefined;
-      settings.netMeteringUntil = FrankPrices.NL_NET_METERING_END;
+      settings.netMeteringUntil = PricePlanner.NL_NET_METERING_END;
       const floor = curve.dischargeFloor;
       const nowIndex = tomorrow ? 0 : timeline.findIndex((row) => row.till > at(20));
-      const ranking = FrankPrices._rank(timeline, nowIndex, settings, timeline.map(() => floor));
-      const flags = FrankPrices._slotFlags(timeline, settings, { dischargeFloor: floor, nowIndex, ranking });
+      const ranking = SlotJudge.rank(timeline, nowIndex, settings, timeline.map(() => floor));
+      const flags = SlotJudge.slotFlags(timeline, settings, { dischargeFloor: floor, nowIndex, ranking });
       assert.deepEqual(curve.hours.map((h) => [h.buy, h.sell, h.peak, h.discharge]),
         rows.map((row, i) => [flags.buy[i], flags.sell[i], flags.peak[i], row.price >= floor]),
         `${dayName} with ${JSON.stringify(options)}`);
@@ -209,17 +212,17 @@ test('one charge is never spent twice: selling and feeding the house share it', 
 // --- net metering -------------------------------------------------------------------
 
 test('from 2027 an exported kWh earns the market price, not the all-in one', () => {
-  const settings = { feedInPenalty: 0.05, exportFee: 0.01, netMeteringUntil: FrankPrices.NL_NET_METERING_END };
-  const end = FrankPrices.NL_NET_METERING_END;
+  const settings = { feedInPenalty: 0.05, exportFee: 0.01, netMeteringUntil: PricePlanner.NL_NET_METERING_END };
+  const end = PricePlanner.NL_NET_METERING_END;
   const before = { from: end - QUARTER, price: 0.40, market: 0.15 };
   const after = { from: end, price: 0.40, market: 0.15 };
-  near(FrankPrices.exportValue(before, settings), 0.35);
-  near(FrankPrices.exportValue(after, settings), 0.14);
+  near(SlotJudge.exportValue(before, settings), 0.35);
+  near(SlotJudge.exportValue(after, settings), 0.14);
   // Outside the Netherlands nothing is netted at all.
-  near(FrankPrices.exportValue(before, { ...settings, netMeteringUntil: -Infinity }), 0.14);
+  near(SlotJudge.exportValue(before, { ...settings, netMeteringUntil: -Infinity }), 0.14);
   // A contract that pays the export price including VAT; netted slots ignore it.
-  near(FrankPrices.exportValue(after, { ...settings, exportVat: 0.21 }), 0.15 * 1.21 - 0.01);
-  near(FrankPrices.exportValue(before, { ...settings, exportVat: 0.21 }), 0.35);
+  near(SlotJudge.exportValue(after, { ...settings, exportVat: 0.21 }), 0.15 * 1.21 - 0.01);
+  near(SlotJudge.exportValue(before, { ...settings, exportVat: 0.21 }), 0.35);
 });
 
 test('a dear quarter after net metering ends is no sell moment on the all-in price alone', async () => {
@@ -291,7 +294,7 @@ test('the cheapest quarters until 07:00 are found in the night, not the evening'
     [TOMORROW]: quarters(NEXT, EVENING_DEAR_NIGHT_CHEAP.tomorrow),
   });
   const now = at(15);
-  const until = FrankPrices.nextClockTime(now, '07:00');
+  const until = PriceClock.nextClockTime(now, '07:00');
   assert.equal(until, NEXT + 7 * HOUR);
   const { chosen, known } = await prices.cheapestQuarters(12, until, now);
   assert.equal(known, 9 * 4 + 7 * 4);
@@ -304,7 +307,7 @@ test('the cheapest quarters until 07:00 are found in the night, not the evening'
 test('a window into a tomorrow that is not published yet ranks the known quarters only', async () => {
   const prices = source({ [TODAY]: quarters(DAY, EVENING_DEAR_NIGHT_CHEAP.today) });
   const now = at(15);
-  const until = FrankPrices.nextClockTime(now, '14:00');
+  const until = PriceClock.nextClockTime(now, '14:00');
   assert.equal(until, NEXT + 14 * HOUR);
   const { chosen, known } = await prices.cheapestQuarters(12, until, now);
   assert.equal(known, 9 * 4);
@@ -312,22 +315,22 @@ test('a window into a tomorrow that is not published yet ranks the known quarter
 
   // Fewer known quarters than asked for: every known one is a yes. (A count of
   // its own: the same count and time would get the ranking above back.)
-  const late = await prices.cheapestQuarters(40, FrankPrices.nextClockTime(at(23), '14:00'), at(23));
+  const late = await prices.cheapestQuarters(40, PriceClock.nextClockTime(at(23), '14:00'), at(23));
   assert.equal(late.known, 4);
   assert.equal(late.chosen.size, 4);
 });
 
 test('the quarters for an amount of energy are rounded up', () => {
-  assert.equal(FrankPrices.quartersFor(20, 6.9), 12);
-  assert.equal(FrankPrices.quartersFor(5, 6.9), 3);
-  assert.equal(FrankPrices.quartersFor(5, 5), 4);
-  assert.equal(FrankPrices.quartersFor(0, 6.9), 0);
-  assert.equal(FrankPrices.quartersFor(-1, 6.9), 0);
+  assert.equal(PriceClock.quartersFor(20, 6.9), 12);
+  assert.equal(PriceClock.quartersFor(5, 6.9), 3);
+  assert.equal(PriceClock.quartersFor(5, 5), 4);
+  assert.equal(PriceClock.quartersFor(0, 6.9), 0);
+  assert.equal(PriceClock.quartersFor(-1, 6.9), 0);
 });
 
 test('of equal prices the earlier quarter wins, and the choice holds as time passes', async () => {
   const prices = source({ [TODAY]: quarters(DAY, new Array(96).fill(0.25)) });
-  const until = FrankPrices.nextClockTime(at(15), '20:00');
+  const until = PriceClock.nextClockTime(at(15), '20:00');
   const first = await prices.cheapestQuarters(4, until, at(15, 5));
   assert.deepEqual([...first.chosen].sort(), [at(15), at(15, 15), at(15, 30), at(15, 45)]);
 
@@ -337,13 +340,13 @@ test('of equal prices the earlier quarter wins, and the choice holds as time pas
   const later = await prices.cheapestQuarters(4, until, at(16, 10));
   assert.deepEqual([...again.chosen], [...first.chosen]);
   assert.deepEqual([...later.chosen], [...first.chosen]);
-  assert.equal(later.chosen.has(FrankPrices.quarterStart(at(16, 10))), false);
+  assert.equal(later.chosen.has(PriceClock.quarterStart(at(16, 10))), false);
 });
 
 test('new prices give a new ranking', async () => {
   const days = { [TODAY]: quarters(DAY, EVENING_DEAR_NIGHT_CHEAP.today) };
   const prices = source(days);
-  const until = FrankPrices.nextClockTime(at(14), '07:00');
+  const until = PriceClock.nextClockTime(at(14), '07:00');
   const before = await prices.cheapestQuarters(4, until, at(14));
   for (const from of before.chosen) assert.ok(from >= at(18));
 
@@ -354,10 +357,10 @@ test('new prices give a new ranking', async () => {
 });
 
 test('a time earlier than now, or now itself, is tomorrow', () => {
-  assert.equal(FrankPrices.nextClockTime(at(15, 7), '15:00'), NEXT + 15 * HOUR);
-  assert.equal(FrankPrices.nextClockTime(at(15, 7), '16:00'), at(16));
-  assert.equal(FrankPrices.nextClockTime(at(15, 7), '07:00'), NEXT + 7 * HOUR);
-  assert.throws(() => FrankPrices.nextClockTime(at(15), '25:00'));
+  assert.equal(PriceClock.nextClockTime(at(15, 7), '15:00'), NEXT + 15 * HOUR);
+  assert.equal(PriceClock.nextClockTime(at(15, 7), '16:00'), at(16));
+  assert.equal(PriceClock.nextClockTime(at(15, 7), '07:00'), NEXT + 7 * HOUR);
+  assert.throws(() => PriceClock.nextClockTime(at(15), '25:00'));
 });
 
 test('the plan names the cheapest quarter ahead, today or tomorrow', async () => {
@@ -368,5 +371,28 @@ test('the plan names the cheapest quarter ahead, today or tomorrow', async () =>
   const plan = await prices.getPlan({}, at(15));
   near(plan.lowAhead, 0.15);
   assert.equal(plan.lowAheadFrom, NEXT + HOUR);
-  assert.equal(FrankPrices.clockText(plan.lowAheadFrom), '01:00');
+  assert.equal(PriceClock.clockText(plan.lowAheadFrom), '01:00');
+});
+
+test('a supplier bonus is a negative export fee', () => {
+  const settings = { feedInPenalty: 0.05, exportFee: -0.02, netMeteringUntil: PricePlanner.NL_NET_METERING_END };
+  const after = { from: PricePlanner.NL_NET_METERING_END, price: 0.40, market: 0.15 };
+  near(SlotJudge.exportValue(after, settings), 0.17);
+});
+
+test('across New Year the same prices sell on 31 December and feed the house on 1 January', async () => {
+  const eve = Date.UTC(2026, 11, 30, 23);
+  const newYear = PricePlanner.NL_NET_METERING_END;
+  const evening = day(0.30, (hour) => (hour >= 17 && hour < 20 ? 0.55 : undefined));
+  const prices = source({ '2026-12-31': quarters(eve, evening), '2027-01-01': quarters(newYear, evening) });
+  const options = { usableKwh: 20, loadKw: 0.5, sellKw: 5, chargeCost: 0.30, exportFee: 0.01 };
+
+  const last = await prices.getPlan(options, eve + 18 * HOUR);
+  assert.equal(last.sellNow, true);
+  near(last.feedInNow, 0.40);        // still the bare market price
+
+  const first = await prices.getPlan(options, newYear + 18 * HOUR);
+  assert.equal(first.sellNow, false);
+  assert.equal(first.peakNow, true);
+  near(first.feedInNow, 0.39);       // what the supplier really pays
 });

@@ -1,0 +1,15 @@
+{
+  "type": "number",
+  "title": {
+    "en": "Max discharge power",
+    "nl": "Max ontlaadvermogen",
+    "de": "Max. Entladeleistung"
+  },
+  "units": "%",
+  "insights": false,
+  "decimals": 0,
+  "getable": true,
+  "setable": false,
+  "uiComponent": "sensor",
+  "icon": "/assets/discharge-power.svg"
+}

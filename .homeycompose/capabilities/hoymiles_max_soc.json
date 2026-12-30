@@ -1,0 +1,17 @@
+{
+  "type": "number",
+  "title": {
+    "en": "Max SOC % (per mode, cloud - replaced by the charge ceiling)",
+    "nl": "Max laadniveau % (per modus, cloud - vervangen door het laadplafond)",
+    "de": "Max. SOC % (je Modus, Cloud - ersetzt durch die Ladeobergrenze)"
+  },
+  "min": 0,
+  "max": 100,
+  "step": 1,
+  "decimals": 0,
+  "insights": true,
+  "getable": true,
+  "setable": true,
+  "uiComponent": null,
+  "icon": "/assets/battery.svg"
+}

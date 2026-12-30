@@ -1,0 +1,15 @@
+{
+  "type": "number",
+  "title": {
+    "en": "Feed-in price now",
+    "nl": "Terugleverprijs nu",
+    "de": "Einspeisepreis jetzt"
+  },
+  "units": "ct/kWh",
+  "insights": true,
+  "decimals": 1,
+  "getable": true,
+  "setable": false,
+  "uiComponent": "sensor",
+  "icon": "/assets/price-market.svg"
+}

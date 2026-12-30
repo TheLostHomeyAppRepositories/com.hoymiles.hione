@@ -1,0 +1,12 @@
+{
+  "title": {
+    "en": "It !{{is|is not}} a sell moment",
+    "nl": "Het !{{is|is geen}} verkoopmoment",
+    "de": "Es !{{ist|ist kein}} Verkaufsmoment"
+  },
+  "hint": {
+    "en": "True when exporting pays and this quarter is among the dearest the charge on board can fill before a cheaper refill takes over, so a long peak is sold whole when the charge is there. When the charge is not known: no meaningfully higher price is left before that refill.",
+    "nl": "Waar als terugleveren loont en dit kwartier hoort bij de duurste die de lading aan boord kan vullen voordat een goedkopere herlaadkans komt; zo wordt een lange piek helemaal verkocht als de lading er is. Is de lading onbekend: er komt vóór die herlaadkans geen noemenswaardig hogere prijs meer.",
+    "de": "Wahr, wenn sich Einspeisen lohnt und diese Viertelstunde zu den teuersten gehört, die die Ladung an Bord füllen kann, bevor eine günstigere Nachladung kommt; so wird eine lange Preisspitze ganz verkauft, wenn die Ladung da ist. Ist die Ladung unbekannt: Vor dieser Nachladung kommt kein nennenswert höherer Preis mehr."
+  }
+}

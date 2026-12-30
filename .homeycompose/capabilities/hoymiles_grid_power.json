@@ -1,0 +1,15 @@
+{
+  "type": "number",
+  "title": {
+    "en": "Grid Power",
+    "nl": "Netvermogen",
+    "de": "Netzleistung"
+  },
+  "units": "W",
+  "insights": true,
+  "decimals": 0,
+  "getable": true,
+  "setable": false,
+  "uiComponent": "sensor",
+  "icon": "/assets/grid.svg"
+}

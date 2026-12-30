@@ -1,0 +1,20 @@
+{
+  "type": "number",
+  "title": {
+    "en": "Cost of charge on board",
+    "nl": "Kostprijs lading aan boord",
+    "de": "Kosten der Ladung an Bord"
+  },
+  "desc": {
+    "en": "What the charge above the discharge floor cost per kWh: a running average of the grid price and the export value of the sun that charged it. Without a tracked charge, the cheapest quarter of the last 24 hours.",
+    "nl": "Wat de lading boven de ontlaadvloer per kWh kostte: een lopend gemiddelde van de netprijs en de terugleverwaarde van de zon waarmee is geladen. Zonder bijgehouden lading het goedkoopste kwartier van de afgelopen 24 uur.",
+    "de": "Was die Ladung über der Entladeschwelle pro kWh gekostet hat: ein laufender Durchschnitt aus Netzpreis und Einspeisewert der Sonne, mit der geladen wurde. Ohne erfasste Ladung die günstigste Viertelstunde der letzten 24 Stunden."
+  },
+  "units": "ct/kWh",
+  "insights": true,
+  "decimals": 1,
+  "getable": true,
+  "setable": false,
+  "uiComponent": "sensor",
+  "icon": "/assets/price-low.svg"
+}

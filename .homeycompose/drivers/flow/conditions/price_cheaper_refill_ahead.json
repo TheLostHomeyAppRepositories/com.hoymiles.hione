@@ -1,0 +1,12 @@
+{
+  "title": {
+    "en": "A cheaper refill !{{is|is not}} coming before the dearest moment",
+    "nl": "Er !{{komt|komt geen}} goedkoper laadmoment voor het duurste moment",
+    "de": "Eine günstigere Nachladung !{{kommt|kommt nicht}} vor dem teuersten Moment"
+  },
+  "hint": {
+    "en": "True when some hour before the dearest hour still ahead refills the battery for less than the energy is worth right now - charging losses and wear included. Then holding the charge is the worse trade: spend it now and buy it back in the dip. Put it INVERTED in front of a Flow that parks the battery, so it only parks when the charge really cannot be replaced in time. Without it an overnight stretch at 35 ct parks the battery to serve a 45 ct evening that the 17 ct afternoon in between would have filled for a third of the price.",
+    "nl": "Waar zodra een uur voor het duurste uur dat nog komt de accu goedkoper vult dan wat de energie op dit moment waard is, inclusief laadverlies en slijtage. Dan is vasthouden de slechtere ruil: nu gebruiken en in het dal terugkopen. Zet deze OMGEKEERD voor een flow die de accu vastzet, zodat dat alleen gebeurt als de lading echt niet op tijd te vervangen is. Zonder deze controle zet een nacht van 35 ct de accu stil voor een avond van 45 ct, terwijl de middag van 17 ct ertussen hem voor een derde van die prijs had gevuld.",
+    "de": "Wahr, wenn irgendeine Stunde vor der teuersten noch kommenden Stunde die Batterie für weniger nachlädt, als die Energie jetzt wert ist - Ladeverluste und Verschleiß eingerechnet. Dann ist das Halten der Ladung der schlechtere Handel: jetzt ausgeben und im Preistal zurückkaufen. Setze es INVERTIERT vor einen Flow, der die Batterie parkt, damit sie nur parkt, wenn die Ladung wirklich nicht rechtzeitig ersetzt werden kann. Ohne das parkt eine Nachtstrecke bei 35 ct die Batterie für einen Abend bei 45 ct, den der Nachmittag bei 17 ct dazwischen für ein Drittel des Preises gefüllt hätte."
+  }
+}

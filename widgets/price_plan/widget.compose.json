@@ -1,0 +1,15 @@
+{
+  "name": {
+    "en": "Price plan",
+    "nl": "Prijsplan",
+    "de": "Preisplan"
+  },
+  "height": 220,
+  "settings": [],
+  "api": {
+    "getPrices": {
+      "method": "GET",
+      "path": "/"
+    }
+  }
+}

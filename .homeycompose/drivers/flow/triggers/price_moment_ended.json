@@ -1,0 +1,66 @@
+{
+  "title": {
+    "en": "A price moment ended",
+    "nl": "Een prijsmoment is afgelopen",
+    "de": "Ein Preismoment ist vorbei"
+  },
+  "titleFormatted": {
+    "en": "A [[moment]] ended",
+    "nl": "Een [[moment]] is afgelopen",
+    "de": "Ein [[moment]] ist vorbei"
+  },
+  "hint": {
+    "en": "Fires in the minute a buy moment, a sell moment or a peak the battery can cover is over. A sell moment also ends when the charge on board no longer reaches this quarter. Does not fire when the prices are merely missing: no prices is not the same as the moment being over.",
+    "nl": "Gaat af in de minuut waarin een koopmoment, een verkoopmoment of een piek die de accu haalt voorbij is. Een verkoopmoment eindigt ook als de lading aan boord dit kwartier niet meer haalt. Gaat niet af als de prijzen alleen maar ontbreken: geen prijzen is iets anders dan dat het moment voorbij is.",
+    "de": "Wird in der Minute ausgelöst, in der ein Kaufmoment, ein Verkaufsmoment oder eine Preisspitze, die die Batterie abdecken kann, vorbei ist. Ein Verkaufsmoment endet auch, wenn die Ladung an Bord diese Viertelstunde nicht mehr erreicht. Wird nicht ausgelöst, wenn nur die Preise fehlen: Keine Preise heißt nicht, dass der Moment vorbei ist."
+  },
+  "tokens": [
+    {
+      "name": "price",
+      "type": "number",
+      "title": {
+        "en": "Price now (ct/kWh)",
+        "nl": "Prijs nu (ct/kWh)",
+        "de": "Preis jetzt (ct/kWh)"
+      },
+      "example": 31.4
+    }
+  ],
+  "args": [
+    {
+      "name": "moment",
+      "type": "dropdown",
+      "title": {
+        "en": "Moment",
+        "nl": "Moment",
+        "de": "Moment"
+      },
+      "values": [
+        {
+          "id": "buy",
+          "label": {
+            "en": "buy moment",
+            "nl": "koopmoment",
+            "de": "Kaufmoment"
+          }
+        },
+        {
+          "id": "sell",
+          "label": {
+            "en": "sell moment",
+            "nl": "verkoopmoment",
+            "de": "Verkaufsmoment"
+          }
+        },
+        {
+          "id": "peak",
+          "label": {
+            "en": "peak the battery can cover",
+            "nl": "piek die de accu haalt",
+            "de": "Preisspitze, die die Batterie abdeckt"
+          }
+        }
+      ]
+    }
+  ]
+}

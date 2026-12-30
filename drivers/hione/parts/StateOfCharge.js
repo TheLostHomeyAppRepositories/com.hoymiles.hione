@@ -11,7 +11,7 @@
  * separate object at runtime.
  */
 
-const FrankPrices = require('../../../lib/FrankPrices');
+const PricePlanner = require('../../../lib/prices/PricePlanner');
 
 // A state-of-charge reading is checked against the battery energy that flowed
 // since the last trusted one. Further off than this (percentage points) and it
@@ -80,7 +80,7 @@ class StateOfCharge {
     if (state.anchor === null) return reported === null || fromCloud ? null : trust(reported);
 
     const capacity = this.getSetting('price_capacity_kwh');
-    const capacityKwh = Number.isFinite(capacity) && capacity > 0 ? capacity : FrankPrices.DEFAULTS.capacityKwh;
+    const capacityKwh = Number.isFinite(capacity) && capacity > 0 ? capacity : PricePlanner.DEFAULTS.capacityKwh;
     const expected = Math.max(0, Math.min(100, state.anchor + state.energyWh / (capacityKwh * 10)));
     const estimate = Math.round(expected * 10) / 10;
     // Not even a close cloud reading re-anchors: a stale 44 accepted as "close

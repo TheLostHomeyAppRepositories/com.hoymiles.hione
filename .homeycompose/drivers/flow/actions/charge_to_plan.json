@@ -1,0 +1,13 @@
+{
+  "title": {
+    "en": "Charge to what the dear hours will need",
+    "nl": "Laad tot wat de dure uren vragen",
+    "de": "Laden bis zu dem, was die teuren Stunden brauchen"
+  },
+  "hint": {
+    "en": "Replaced by \"Start charging to what the dear hours will need\". Existing Flows keep working.",
+    "nl": "Vervangen door \"Start laden tot wat de dure uren vragen\". Bestaande flows blijven werken.",
+    "de": "Ersetzt durch \"Laden starten bis zu dem, was die teuren Stunden brauchen\". Bestehende Flows funktionieren weiter."
+  },
+  "deprecated": true
+}

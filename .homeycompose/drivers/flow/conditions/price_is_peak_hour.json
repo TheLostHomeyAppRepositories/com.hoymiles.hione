@@ -1,0 +1,12 @@
+{
+  "title": {
+    "en": "This quarter hour !{{is|is not}} one of the dearest the battery can still cover",
+    "nl": "Dit kwartier !{{hoort|hoort niet}} bij de duurste momenten die de accu nog haalt",
+    "de": "Diese Viertelstunde !{{gehört|gehört nicht}} zu den teuersten, die die Batterie noch abdecken kann"
+  },
+  "hint": {
+    "en": "Ranks the quarter hours up to the next cheaper refill (across midnight if need be) by price and keeps as many as the charge on board can serve at the house load. A battery that cannot cover the whole expensive stretch should spend itself on the dearest part of it. A single quarter just outside a run is counted in, so the battery does not stop for fifteen minutes.",
+    "nl": "Rangschikt de kwartieren tot de volgende goedkopere herlaadkans (zo nodig over middernacht heen) op prijs en houdt er zoveel over als de lading aan boord bij het huisverbruik kan dekken. Een accu die de hele dure periode niet haalt, moet zich aan het duurste deel ervan uitgeven. Eén los kwartier net buiten een reeks telt mee, zodat de accu niet een kwartier stilvalt.",
+    "de": "Ordnet die Viertelstunden bis zur nächsten günstigeren Nachladung (notfalls über Mitternacht hinweg) nach Preis und behält so viele, wie die Ladung an Bord beim Hausverbrauch bedienen kann. Eine Batterie, die die ganze teure Strecke nicht schafft, sollte sich für deren teuersten Teil ausgeben. Eine einzelne Viertelstunde knapp außerhalb einer Reihe zählt mit, damit die Batterie nicht für fünfzehn Minuten stoppt."
+  }
+}

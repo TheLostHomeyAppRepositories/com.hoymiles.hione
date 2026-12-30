@@ -1,0 +1,43 @@
+{
+  "title": {
+    "en": "Start charging to a level",
+    "nl": "Start laden tot een niveau",
+    "de": "Laden bis zu einem Stand starten"
+  },
+  "titleFormatted": {
+    "en": "Start charging to [[soc]]% at [[power]]% power",
+    "nl": "Start laden tot [[soc]]% op [[power]]% vermogen",
+    "de": "Laden bis [[soc]] % mit [[power]] % Leistung starten"
+  },
+  "hint": {
+    "en": "Force Charge from the grid up to the level you name, at the power you name. One card for what used to take four setting cards with delays between them: the app writes the Force Charge target, opens the charge ceiling, sets the power and only then switches the mode, waiting for each step, so the battery never charges towards an old target or at an old rate. Written locally over Modbus; needs a connection to the stick. 40% is 6.4 kW, about 9.3 A per phase.",
+    "nl": "Force Charge uit het net tot het niveau dat je noemt, op het vermogen dat je noemt. Eén kaart voor wat eerst vier instelkaarten met wachttijden ertussen kostte: de app zet het Force Charge-doel, opent het laadplafond, zet het vermogen en schakelt pas dan de modus, en wacht telkens tot de stap gelukt is. Zo laadt de accu nooit naar een oud doel of op een oud vermogen. Wordt lokaal via Modbus geschreven; vereist een verbinding met de stick. 40% is 6,4 kW, ongeveer 9,3 A per fase.",
+    "de": "Zwangsladung aus dem Netz bis zum genannten Stand, mit der genannten Leistung. Eine Karte für das, wofür früher vier Einstellkarten mit Verzögerungen dazwischen nötig waren: Die App schreibt das Ziel der Zwangsladung, öffnet die Ladeobergrenze, stellt die Leistung ein und schaltet erst dann den Modus um, wobei sie auf jeden Schritt wartet. So lädt die Batterie nie auf ein altes Ziel zu oder mit einer alten Leistung. Wird lokal über Modbus geschrieben; braucht eine Verbindung zum Stick. 40 % sind 6,4 kW, etwa 9,3 A pro Phase."
+  },
+  "args": [
+    {
+      "name": "soc",
+      "type": "number",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "title": {
+        "en": "Charge to (%)",
+        "nl": "Laden tot (%)",
+        "de": "Laden bis (%)"
+      }
+    },
+    {
+      "name": "power",
+      "type": "number",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "title": {
+        "en": "Power (% of 16 kW)",
+        "nl": "Vermogen (% van 16 kW)",
+        "de": "Leistung (% von 16 kW)"
+      }
+    }
+  ]
+}

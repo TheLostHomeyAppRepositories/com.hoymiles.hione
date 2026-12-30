@@ -1,0 +1,15 @@
+{
+  "type": "number",
+  "title": {
+    "en": "Price now",
+    "nl": "Prijs nu",
+    "de": "Preis jetzt"
+  },
+  "units": "ct/kWh",
+  "insights": true,
+  "decimals": 1,
+  "getable": true,
+  "setable": false,
+  "uiComponent": "sensor",
+  "icon": "/assets/price-now.svg"
+}

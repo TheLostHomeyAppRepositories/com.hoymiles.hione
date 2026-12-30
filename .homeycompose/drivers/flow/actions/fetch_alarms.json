@@ -1,0 +1,52 @@
+{
+  "title": {
+    "en": "Fetch active alarms from the cloud",
+    "nl": "Vraag actieve storingen op bij de cloud",
+    "de": "Aktive Störungen aus der Cloud abrufen"
+  },
+  "hint": {
+    "en": "Asks the S-Miles Cloud once for the alarms that are active on the inverter, with the text and the troubleshooting steps Hoymiles gives for each. Only runs when the Flow runs: nothing is polled. Needs the cloud account; works for cloud-only devices too.",
+    "nl": "Vraagt de S-Miles Cloud één keer welke storingen er op de omvormer actief zijn, met de tekst en het stappenplan dat Hoymiles bij elke storing geeft. Gebeurt alleen als de Flow loopt: er wordt niets periodiek opgevraagd. Heeft het cloud-account nodig; werkt ook voor apparaten op \"Alleen cloud\".",
+    "de": "Fragt die S-Miles Cloud einmal nach den am Wechselrichter aktiven Störungen, mit dem Text und den Schritten zur Fehlerbehebung, die Hoymiles zu jeder Störung angibt. Läuft nur, wenn der Flow läuft: Es wird nichts regelmäßig abgefragt. Benötigt das Cloud-Konto; funktioniert auch für Geräte mit „Nur Cloud“."
+  },
+  "tokens": [
+    {
+      "name": "alarm_count",
+      "type": "number",
+      "title": {
+        "en": "Number of alarms",
+        "nl": "Aantal storingen",
+        "de": "Anzahl Störungen"
+      },
+      "example": 1
+    },
+    {
+      "name": "alarm_text",
+      "type": "string",
+      "title": {
+        "en": "Alarms",
+        "nl": "Storingen",
+        "de": "Störungen"
+      },
+      "example": {
+        "en": "BMS Communication Fault (10383)",
+        "nl": "Communicatiestoring BMS-CAN (10383)",
+        "de": "BMS-CAN-Kommunikationsfehler (10383)"
+      }
+    },
+    {
+      "name": "alarm_advice",
+      "type": "string",
+      "title": {
+        "en": "What to check",
+        "nl": "Wat te controleren",
+        "de": "Was zu prüfen ist"
+      },
+      "example": {
+        "en": "1. Check whether the communication cable is connected correctly…",
+        "nl": "1. Controleer of de communicatiekabel correct is aangesloten…",
+        "de": "1. Prüfen Sie, ob das Kommunikationskabel richtig angeschlossen ist…"
+      }
+    }
+  ]
+}

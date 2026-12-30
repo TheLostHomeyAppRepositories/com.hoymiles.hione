@@ -1,0 +1,100 @@
+{
+  "id": "com.hoymiles.hione",
+  "version": "1.1.13",
+  "compatibility": ">=12.4.5",
+  "sdk": 3,
+  "brandColor": "#00A94F",
+  "name": {
+    "en": "Hoymiles HiOne",
+    "nl": "Hoymiles HiOne",
+    "de": "Hoymiles HiOne"
+  },
+  "description": {
+    "en": "Your home battery charges when energy is cheap and powers your home when it is dear",
+    "nl": "Je thuisbatterij laadt als stroom goedkoop is en voedt je huis als hij duur is",
+    "de": "Dein Heimspeicher lädt, wenn Strom günstig ist, und versorgt dein Haus, wenn er teuer ist"
+  },
+  "tags": {
+    "en": [
+      "hoymiles",
+      "hione",
+      "solar",
+      "battery",
+      "bess",
+      "energy",
+      "smiles"
+    ],
+    "nl": [
+      "hoymiles",
+      "hione",
+      "zonnepanelen",
+      "batterij",
+      "energie"
+    ],
+    "de": [
+      "hoymiles",
+      "hione",
+      "solar",
+      "batterie",
+      "heimspeicher",
+      "energie"
+    ]
+  },
+  "category": [
+    "energy"
+  ],
+  "permissions": [],
+  "api": {
+    "testLogin": {
+      "method": "POST",
+      "path": "/login"
+    },
+    "forgetLogin": {
+      "method": "POST",
+      "path": "/logout"
+    },
+    "scanModbus": {
+      "method": "POST",
+      "path": "/modbus/scan"
+    },
+    "getDiagnostics": {
+      "method": "POST",
+      "path": "/diagnostics"
+    },
+    "dataSources": {
+      "method": "POST",
+      "path": "/datasources"
+    },
+    "bmsDetail": {
+      "method": "POST",
+      "path": "/bms"
+    },
+    "checkPorts": {
+      "method": "POST",
+      "path": "/ports"
+    },
+    "dayPrices": {
+      "method": "POST",
+      "path": "/prices"
+    },
+    "alarms": {
+      "method": "POST",
+      "path": "/alarms"
+    }
+  },
+  "images": {
+    "small": "/assets/images/small.png",
+    "large": "/assets/images/large.png",
+    "xlarge": "/assets/images/xlarge.png"
+  },
+  "author": {
+    "name": "ItsRaYnor",
+    "email": "itsraynor@users.noreply.github.com"
+  },
+  "source": "https://github.com/ItsRaYnor/homey-app-hoymiles-hione",
+  "support": "https://github.com/ItsRaYnor/homey-app-hoymiles-hione/issues",
+  "bugs": {
+    "url": "https://github.com/ItsRaYnor/homey-app-hoymiles-hione/issues"
+  },
+  "homepage": "https://github.com/ItsRaYnor/homey-app-hoymiles-hione"
+}

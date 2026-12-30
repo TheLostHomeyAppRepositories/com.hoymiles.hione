@@ -1,0 +1,12 @@
+{
+  "type": "string",
+  "title": {
+    "en": "Battery Flow",
+    "nl": "Accustroom",
+    "de": "Batteriefluss"
+  },
+  "getable": true,
+  "setable": false,
+  "uiComponent": "sensor",
+  "icon": "/assets/battery.svg"
+}

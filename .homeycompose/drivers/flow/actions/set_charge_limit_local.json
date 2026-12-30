@@ -1,0 +1,31 @@
+{
+  "title": {
+    "en": "Limit charge power (local, keeps mode)",
+    "nl": "Begrens laadvermogen (lokaal, modus blijft)",
+    "de": "Ladeleistung begrenzen (lokal, Modus bleibt)"
+  },
+  "titleFormatted": {
+    "en": "Limit charge power to [[limit]]% without changing the battery mode",
+    "nl": "Begrens laadvermogen tot [[limit]]% zonder de batterijmodus te wijzigen",
+    "de": "Ladeleistung auf [[limit]] % begrenzen, ohne den Batteriemodus zu ändern"
+  },
+  "hint": {
+    "en": "Sets the Force Charge power limit without switching to that mode. NOTE: this register only governs while the station is in Force Charge — with the limit at 0 in Self-Consumption an inverter was still measured charging 5.5 kW from a neighbouring battery. To stop it absorbing someone else's export, switch the battery mode instead. Written straight to the stick over Modbus, so it lands in about ten seconds and keeps working without internet. Requires a local connection to the gateway.",
+    "nl": "Stelt de laadvermogensgrens van Force Charge in zonder naar die modus te schakelen. LET OP: dit register geldt alleen zolang de omvormer in Force Charge staat — met de grens op 0 in Zelfconsumptie is een omvormer gemeten die toch 5,5 kW opnam uit een naburige accu. Wil je voorkomen dat hij andermans teruglevering opzuigt, wissel dan de batterijmodus. Wordt rechtstreeks over Modbus geschreven, dus binnen ongeveer tien seconden actief, en blijft werken zonder internet. Vereist een lokale verbinding met de gateway.",
+    "de": "Stellt die Leistungsgrenze der Zwangsladung ein, ohne in diesen Modus zu schalten. HINWEIS: Dieses Register gilt nur, solange die Station in der Zwangsladung ist — mit der Grenze auf 0 im Eigenverbrauch wurde gemessen, dass ein Wechselrichter trotzdem 5,5 kW aus einer benachbarten Batterie lud. Um zu verhindern, dass sie fremde Einspeisung aufnimmt, schalte stattdessen den Batteriemodus um. Wird direkt über Modbus auf den Stick geschrieben, kommt also in etwa zehn Sekunden an und funktioniert auch ohne Internet. Erfordert eine lokale Verbindung zum Gateway."
+  },
+  "args": [
+    {
+      "name": "limit",
+      "type": "number",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "title": {
+        "en": "Charge limit (%)",
+        "nl": "Laadgrens (%)",
+        "de": "Ladegrenze (%)"
+      }
+    }
+  ]
+}

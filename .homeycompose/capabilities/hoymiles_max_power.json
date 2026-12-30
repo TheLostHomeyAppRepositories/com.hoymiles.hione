@@ -1,0 +1,14 @@
+{
+  "type": "number",
+  "title": {
+    "en": "Max power (retired)",
+    "nl": "Max vermogen (vervallen)",
+    "de": "Max. Leistung (abgelöst)"
+  },
+  "units": "W",
+  "insights": false,
+  "decimals": 1,
+  "getable": true,
+  "setable": false,
+  "uiComponent": null
+}

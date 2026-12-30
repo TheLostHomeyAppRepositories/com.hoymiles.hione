@@ -1,0 +1,32 @@
+{
+  "title": {
+    "en": "Set max charge power",
+    "nl": "Stel max laadvermogen in",
+    "de": "Max. Ladeleistung einstellen"
+  },
+  "titleFormatted": {
+    "en": "Set max charge power (Force Charge) to [[power]]%",
+    "nl": "Stel max laadvermogen (Force Charge) in op [[power]]%",
+    "de": "Max. Ladeleistung (Zwangsladung) auf [[power]] % stellen"
+  },
+  "hint": {
+    "en": "Replaced by \"Start charging to a level\" and \"Limit charge power (local, keeps mode)\", which work without the cloud. Existing Flows keep working.",
+    "nl": "Vervangen door \"Start laden tot een niveau\" en \"Begrens laadvermogen (lokaal, modus blijft)\", die zonder cloud werken. Bestaande flows blijven werken.",
+    "de": "Ersetzt durch \"Laden bis zu einem Stand starten\" und \"Ladeleistung begrenzen (lokal, Modus bleibt)\", die ohne Cloud funktionieren. Bestehende Flows funktionieren weiter."
+  },
+  "deprecated": true,
+  "args": [
+    {
+      "name": "power",
+      "type": "number",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "title": {
+        "en": "Max charge power (%)",
+        "nl": "Max laadvermogen (%)",
+        "de": "Max. Ladeleistung (%)"
+      }
+    }
+  ]
+}

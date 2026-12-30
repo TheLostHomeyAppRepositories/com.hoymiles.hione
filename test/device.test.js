@@ -201,11 +201,11 @@ test('the cheapest-quarter rankings survive a restart', async () => {
   const settings = { price_zone: 'NL' };
   const hione = device({ settings });
   hione._createPrices(settings);
-  await hione._prices._rankStore.write({ '8|07:00': { chosen: [1], known: 4 } });
+  await hione._prices._ranking._store.write({ '8|07:00': { chosen: [1], known: 4 } });
   const restarted = device({ settings });
   restarted.fake.store = hione.fake.store;
   restarted._createPrices(settings);
-  assert.deepEqual(await restarted._prices._rankStore.read(), { '8|07:00': { chosen: [1], known: 4 } });
+  assert.deepEqual(await restarted._prices._ranking._store.read(), { '8|07:00': { chosen: [1], known: 4 } });
 });
 
 // --- trusted state of charge -------------------------------------------------
@@ -358,4 +358,194 @@ test('the first plan after a start empties the slow tiles once, so Insights logs
   // The price itself moves every quarter: no gap needed there.
   assert.ok(!writes.some(([c, v]) => c === 'hoymiles_price_now' && v === null));
   assert.equal(hione.getCapabilityValue('hoymiles_price_discharge_floor'), 34.3);
+});
+
+// --- buy moments by energy ---------------------------------------------------
+
+test('the planned charge power is the running limit, else the setting, else 6.4 kW', () => {
+  assert.equal(device()._plannedChargeKw(), 6.4);
+  assert.equal(device({ settings: { price_charge_kw: 5 } })._plannedChargeKw(), 5);
+  // A Flow turned the charge down to 20% for the car: 3.2 kW is what counts.
+  const limited = (mode, limit) => device({
+    settings: { price_charge_kw: 5 },
+    capabilities: { hoymiles_battery_mode: mode, hoymiles_max_charge_power_value: limit },
+  });
+  assert.ok(Math.abs(limited('5', 20)._plannedChargeKw() - 3.2) < 1e-9);
+  // Outside Force Charge the limit is not what the next charge will run at.
+  assert.equal(limited('1', 100)._plannedChargeKw(), 5);
+  // Between charges the limit is 0, the deliberate off switch: the setting counts.
+  const idle = device({ settings: { price_charge_kw: 5 }, capabilities: { hoymiles_max_charge_power_value: 0 } });
+  assert.equal(idle._plannedChargeKw(), 5);
+});
+
+test('the plan gets the state of charge, also below the discharge floor', () => {
+  const hione = device({ settings: { price_floor_soc: 30 }, capabilities: { measure_battery: 27 } });
+  const options = hione._priceOptions();
+  assert.equal(options.socPct, 27);
+  assert.equal(options.usableKwh, 0);
+  assert.ok(Math.abs(options.buyTolerance - 0.03) < 1e-9);
+  assert.equal(options.chargeKw, 6.4);
+});
+
+test('the tile says how much charging is left while buying, and how much is missing while waiting', () => {
+  const hione = device({ capabilities: { measure_battery: 27 } });
+  const window = { until: Date.UTC(2026, 0, 16, 5, 45), buyQuarters: 13, quartersNeeded: 9 };
+  const base = { dayLow: 0.431, dischargeFloor: 0.589, priceNow: 0.457 };
+  assert.equal(hione._pricePlanText({ ...base, action: 'buy', buyWindow: window }), 'price.buy_window');
+  assert.equal(hione._pricePlanText({
+    ...base, action: 'hold', buyWindow: window, nextBuyPrice: 0.443, nextBuyFrom: window.until - 3600000,
+  }), 'price.hold_window');
+  // A next buy past the window's deadline was the band's verdict: the plain text.
+  assert.equal(hione._pricePlanText({
+    ...base, action: 'hold', buyWindow: window, nextBuyPrice: 0.20, nextBuyFrom: window.until + 3600000,
+  }), 'price.hold');
+});
+
+// --- the charge target ceiling -------------------------------------------------
+
+test('the plan gets the charge target ceiling from the settings, 95% by default', () => {
+  assert.equal(device()._priceOptions().maxChargeTarget, 95);
+  assert.equal(device({ settings: { price_max_charge_target: 100 } })._priceOptions().maxChargeTarget, 100);
+});
+
+// --- horizon planning: reserve, weather, tile texts ----------------------------
+
+const PriceClock = require('../lib/prices/PriceClock');
+
+test('the plan gets the Self-Consumption reserve', () => {
+  assert.equal(device({ capabilities: { hoymiles_reserve_soc_selfuse_value: 23 } })._priceOptions().reserveSoc, 23);
+  assert.equal(device()._priceOptions().reserveSoc, undefined);
+});
+
+test('a calm, grey tomorrow reaches the plan only when switched on', () => {
+  const tomorrow = PriceClock.localDate(new Date(PriceClock.nextDayStart(Date.now())));
+  const calm = { date: tomorrow, zone: undefined, summary: { date: tomorrow, windMs: 3.1, sunKwh: 0.6 } };
+  const off = device();
+  off._weather = calm;
+  assert.deepEqual(off._weatherOptions(), {});
+  const on = device({ settings: { price_weather_enabled: true } });
+  on._weather = calm;
+  assert.deepEqual(on._weatherOptions(), { expectDearTomorrow: true, weatherBoostPct: 20 });
+  const windy = device({ settings: { price_weather_enabled: true } });
+  windy._weather = { ...calm, summary: { date: tomorrow, windMs: 9, sunKwh: 0.6 } };
+  assert.deepEqual(windy._weatherOptions(), {});
+  // A forecast for another day than tomorrow is stale.
+  const stale = device({ settings: { price_weather_enabled: true } });
+  stale._weather = { ...calm, date: '2000-01-01' };
+  assert.deepEqual(stale._weatherOptions(), {});
+  const moved = device({ settings: { price_weather_enabled: true } });
+  moved._weather = { ...calm, zone: 'NL' };
+  moved._priceZone = 'IT-North';
+  assert.deepEqual(moved._weatherOptions(), {});
+});
+
+test('the tile says why: holding, using, flat at the current charge, charging for a peak, the weather', () => {
+  const hione = device();
+  const base = { dayLow: 0.388, dischargeFloor: 0.541, priceNow: 0.41, from: Date.UTC(2026, 11, 5, 23) };
+  assert.equal(hione._pricePlanText({ ...base, action: 'keep', holdFor: { from: base.from + 7.75 * 3600000, price: 0.528 } }), 'price.keep');
+  assert.equal(hione._pricePlanText({ ...base, action: 'use' }), 'price.use');
+  assert.equal(hione._pricePlanText({ ...base, action: 'flat', targetIsCurrent: true }), 'price.flat_current');
+  assert.equal(hione._pricePlanText({ ...base, action: 'flat' }), 'price.flat');
+  const window = { until: base.from + 7 * 3600000, buyQuarters: 12, quartersNeeded: 6, peakFrom: base.from + 31 * 3600000, peakPrice: 0.65 };
+  const buyRun = { from: base.from + 13 * 3600000, till: base.from + 16 * 3600000 };
+  assert.equal(hione._pricePlanText({ ...base, from: buyRun.from, action: 'buy', buyWindow: window, buyRun }), 'price.buy_for_tomorrow');
+  assert.equal(hione._pricePlanText({ ...base, from: buyRun.from, action: 'buy', buyWindow: { ...window, peakFrom: buyRun.till + 3600000 }, buyRun }), 'price.buy_for');
+  assert.equal(hione._pricePlanText({ ...base, action: 'hold', weatherBoostPct: 20, buyWindow: window }), 'price.weather');
+});
+
+// --- cards a Flow calls every minute: no needless writes ------------------------
+
+/** A device whose reserve writes are recorded instead of sent to a stick. */
+function holdable({ soc, reserve, power = 0, mode = '1' }) {
+  const hione = device({
+    settings: { connection_mode: 'local' },
+    capabilities: {
+      measure_battery: soc,
+      hoymiles_reserve_soc_selfuse_value: reserve,
+      measure_power: power,
+      hoymiles_battery_mode: mode,
+    },
+  });
+  hione.writes = [];
+  hione._hybrid = { setReserveSocForMode: async (...args) => { hione.writes.push(args); } };
+  hione._refreshLocalSettings = async () => {};
+  hione._scheduleLivePollBurst = () => {};
+  return hione;
+}
+
+test('holding writes only when the reserve does not hold the charge yet', async () => {
+  const cases = [
+    // [state, level written or null]
+    [{ soc: 50, reserve: 50 }, null],
+    [{ soc: 50, reserve: 47 }, null],                            // within the slack
+    [{ soc: 50, reserve: 46 }, 50],
+    [{ soc: 50, reserve: 49, power: -500 }, 50],                 // draining: no slack
+    [{ soc: 50, reserve: 51, power: -500 }, null],               // whole-number SOC
+    [{ soc: 50, reserve: 52 }, 50],                              // would buy up to it
+    [{ soc: 50, reserve: 20, power: 6000, mode: '5' }, null],    // Force Charge
+    [{ soc: 50, reserve: 20, power: -500, mode: '5' }, 50],      // mode tile lags
+  ];
+  for (const [state, level] of cases) {
+    const hione = holdable(state);
+    assert.equal(await hione.holdBatteryHere(), level, JSON.stringify(state));
+    assert.deepEqual(hione.writes, level === null ? [] : [[1, level]], JSON.stringify(state));
+    assert.equal(fired(hione, 'battery_held').length, hione.writes.length);
+  }
+});
+
+test('reporting another battery only remembers the time, for three minutes', (t) => {
+  t.mock.timers.enable({ apis: ['Date'], now: Date.UTC(2026, 11, 14, 12) });
+  const hione = holdable({ soc: 50, reserve: 20 });
+  hione._otherBatteryReports = { charging: 0, discharging: 0 };
+  hione.reportOtherBattery('charging');
+  assert.equal(hione.otherBatteryIs('charging'), true);
+  assert.equal(hione.otherBatteryIs('discharging'), false);
+  t.mock.timers.tick(3 * MINUTE);
+  assert.equal(hione.otherBatteryIs('charging'), false);
+  assert.deepEqual(hione.writes, []);
+  assert.throws(() => hione.reportOtherBattery('idle'), /Unknown battery state/);
+});
+
+// --- review of 1.1.13 ----------------------------------------------------------
+
+test('a failed forecast keeps the one in hand and is asked again after a quarter of an hour', async () => {
+  const hione = device({ settings: { price_weather_enabled: true } });
+  hione._priceZone = 'NL';
+  let asked = 0;
+  let answer = async () => ({ windMs: 3, sunKwh: 0.5 });
+  hione._fetchWeather = async () => { asked++; return answer(); };
+  const start = Date.UTC(2026, 11, 7, 6);
+  await hione._refreshWeather(start);
+  answer = async () => { throw new Error('timeout'); };
+  await hione._refreshWeather(start + 181 * MINUTE);
+  assert.equal(hione._weather.summary.windMs, 3);
+  await hione._refreshWeather(start + 190 * MINUTE);
+  assert.equal(asked, 2);
+  await hione._refreshWeather(start + 197 * MINUTE);
+  assert.equal(asked, 3);
+  // Another zone never waits for the pace of the old one.
+  hione._priceZone = 'BE';
+  await hione._refreshWeather(start + 198 * MINUTE);
+  assert.equal(asked, 4);
+  assert.equal(hione._weather.summary, null);
+});
+
+test('one appliance hardly moves the measured house load, an hour of it does', () => {
+  const hione = device({ capabilities: { hoymiles_load_power: 3000 } });
+  assert.equal(hione._priceOptions().loadKw, 3); // nothing averaged yet: the live reading
+  for (let minute = 0; minute <= 60; minute++) hione._trackLoad({ loadPower: 500 }, minute * MINUTE);
+  hione._trackLoad({ loadPower: 3500 }, 61 * MINUTE);
+  assert.ok(hione._priceOptions().loadKw < 0.6);
+  for (let minute = 62; minute <= 181; minute++) hione._trackLoad({ loadPower: 3500 }, minute * MINUTE);
+  assert.ok(hione._priceOptions().loadKw > 3);
+  hione._trackLoad({ loadPower: undefined }, 182 * MINUTE);
+  assert.ok(Number.isFinite(hione._priceOptions().loadKw));
+});
+
+test('without a buy moment ahead a charge is never aimed above what is on board', async () => {
+  const hione = device({ capabilities: { measure_battery: 20.4 } });
+  hione.getPricePlan = async () => ({ chargeTarget: 30, targetIsCurrent: true });
+  assert.equal(await hione.plannedChargeTarget(), 20);
+  hione.getPricePlan = async () => ({ chargeTarget: 62, targetIsCurrent: false });
+  assert.equal(await hione.plannedChargeTarget(), 62);
 });

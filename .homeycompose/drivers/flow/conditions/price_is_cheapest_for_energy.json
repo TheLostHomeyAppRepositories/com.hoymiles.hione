@@ -1,0 +1,62 @@
+{
+  "title": {
+    "en": "This quarter !{{is|is not}} needed to charge an amount of energy before a time",
+    "nl": "Dit kwartier !{{is|is niet}} nodig om een hoeveelheid energie te laden vóór een tijd",
+    "de": "Diese Viertelstunde !{{wird|wird nicht}} gebraucht, um eine Energiemenge bis zu einer Uhrzeit zu laden"
+  },
+  "titleFormatted": {
+    "en": "This quarter !{{is|is not}} needed to charge [[kwh]] kWh at [[kw]] kW before [[time]]",
+    "nl": "Dit kwartier !{{is|is niet}} nodig om [[kwh]] kWh te laden met [[kw]] kW vóór [[time]]",
+    "de": "Diese Viertelstunde !{{wird|wird nicht}} gebraucht, um [[kwh]] kWh mit [[kw]] kW bis [[time]] zu laden"
+  },
+  "hint": {
+    "en": "For a car or anything else that needs a fixed amount of energy by a deadline. Works out how many quarters that takes (kWh divided by a quarter of an hour at the given power, rounded up: 20 kWh at 6.9 kW is 12 quarters) and is true in the cheapest of them, ranked like \"one of the cheapest quarters until\". The kWh can be a tag, such as the energy a charging session still needs. 0 kWh or less is never true.",
+    "nl": "Voor een auto of iets anders dat vóór een tijdstip een vaste hoeveelheid energie nodig heeft. Rekent uit hoeveel kwartieren dat kost (kWh gedeeld door een kwartier op het opgegeven vermogen, naar boven afgerond: 20 kWh met 6,9 kW is 12 kwartieren) en is waar in de goedkoopste daarvan, gerangschikt zoals bij \"hoort bij de goedkoopste kwartieren tot\". De kWh mag een tag zijn, bijvoorbeeld wat een laadsessie nog nodig heeft. 0 kWh of minder is nooit waar.",
+    "de": "Für ein Auto oder anderes, das bis zu einer Uhrzeit eine feste Energiemenge braucht. Berechnet, wie viele Viertelstunden das dauert (kWh geteilt durch eine Viertelstunde bei der angegebenen Leistung, aufgerundet: 20 kWh mit 6,9 kW sind 12 Viertelstunden), und ist in den günstigsten davon wahr, geordnet wie bei \"gehört zu den günstigsten Viertelstunden bis\". Die kWh dürfen ein Tag sein, etwa was eine Ladesitzung noch braucht. 0 kWh oder weniger ist nie wahr."
+  },
+  "args": [
+    {
+      "name": "kwh",
+      "type": "number",
+      "min": 0,
+      "max": 500,
+      "step": 0.1,
+      "placeholder": {
+        "en": "20",
+        "nl": "20",
+        "de": "20"
+      },
+      "title": {
+        "en": "Energy (kWh)",
+        "nl": "Energie (kWh)",
+        "de": "Energie (kWh)"
+      }
+    },
+    {
+      "name": "kw",
+      "type": "number",
+      "min": 0.1,
+      "max": 50,
+      "step": 0.1,
+      "placeholder": {
+        "en": "6.9",
+        "nl": "6,9",
+        "de": "6,9"
+      },
+      "title": {
+        "en": "Charging power (kW)",
+        "nl": "Laadvermogen (kW)",
+        "de": "Ladeleistung (kW)"
+      }
+    },
+    {
+      "name": "time",
+      "type": "time",
+      "title": {
+        "en": "Until",
+        "nl": "Tot",
+        "de": "Bis"
+      }
+    }
+  ]
+}

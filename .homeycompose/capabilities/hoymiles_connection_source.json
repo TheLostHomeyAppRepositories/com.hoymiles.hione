@@ -1,0 +1,63 @@
+{
+  "type": "enum",
+  "title": {
+    "en": "Connection Source",
+    "nl": "Verbindingsbron",
+    "de": "Verbindungsquelle"
+  },
+  "values": [
+    {
+      "id": "modbus_cloud",
+      "title": {
+        "en": "Modbus + cloud",
+        "nl": "Modbus + cloud",
+        "de": "Modbus + Cloud"
+      }
+    },
+    {
+      "id": "modbus",
+      "title": {
+        "en": "Modbus",
+        "nl": "Modbus",
+        "de": "Modbus"
+      }
+    },
+    {
+      "id": "native",
+      "title": {
+        "en": "Local (10081)",
+        "nl": "Lokaal (10081)",
+        "de": "Lokal (10081)"
+      }
+    },
+    {
+      "id": "local",
+      "title": {
+        "en": "Local (LAN)",
+        "nl": "Lokaal (LAN)",
+        "de": "Lokal (LAN)"
+      }
+    },
+    {
+      "id": "cloud",
+      "title": {
+        "en": "Cloud",
+        "nl": "Cloud",
+        "de": "Cloud"
+      }
+    },
+    {
+      "id": "unknown",
+      "title": {
+        "en": "Unknown",
+        "nl": "Onbekend",
+        "de": "Unbekannt"
+      }
+    }
+  ],
+  "insights": false,
+  "getable": true,
+  "setable": false,
+  "uiComponent": "sensor",
+  "icon": "/assets/connection.svg"
+}

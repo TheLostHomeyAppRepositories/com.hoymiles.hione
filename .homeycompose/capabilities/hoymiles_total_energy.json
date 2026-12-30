@@ -1,0 +1,15 @@
+{
+  "type": "number",
+  "title": {
+    "en": "Total Energy",
+    "nl": "Totale energie",
+    "de": "Energie gesamt"
+  },
+  "units": "kWh",
+  "insights": true,
+  "decimals": 2,
+  "getable": true,
+  "setable": false,
+  "uiComponent": "sensor",
+  "icon": "/assets/pv.svg"
+}

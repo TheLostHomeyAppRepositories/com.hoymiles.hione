@@ -1,0 +1,31 @@
+{
+  "title": {
+    "en": "Start charging to what the dear hours will need",
+    "nl": "Start laden tot wat de dure uren vragen",
+    "de": "Laden starten bis zu dem, was die teuren Stunden brauchen"
+  },
+  "titleFormatted": {
+    "en": "Start charging to what the dear hours will need, at [[power]]% power",
+    "nl": "Start laden tot wat de dure uren vragen, op [[power]]% vermogen",
+    "de": "Laden starten bis zu dem, was die teuren Stunden brauchen, mit [[power]] % Leistung"
+  },
+  "hint": {
+    "en": "As \"Start charging to a level\", with the level taken from the price plan: the floor plus what the coming dear slots will draw from the house, plus what the slots where selling pays can export (see the \"selling power\" setting), capped at 95%. The target is shown on the Charge target tile.",
+    "nl": "Als \"Start laden tot een niveau\", met het niveau uit het prijsplan: de ontlaadgrens plus wat de komende dure kwartieren van het huis vragen, plus wat de kwartieren waarin verkopen loont kunnen terugleveren (zie de instelling \"Verkoopvermogen\"), met 95% als plafond. Het doel staat op de tegel Laaddoel.",
+    "de": "Wie \"Laden bis zu einem Stand starten\", mit dem Stand aus dem Preisplan: die Untergrenze plus das, was die kommenden teuren Viertelstunden aus dem Haus ziehen, plus das, was die Viertelstunden, in denen sich Verkaufen lohnt, einspeisen können (siehe Einstellung \"Verkaufsleistung\"), begrenzt auf 95 %. Das Ziel steht auf der Kachel Ladeziel."
+  },
+  "args": [
+    {
+      "name": "power",
+      "type": "number",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "title": {
+        "en": "Power (% of 16 kW)",
+        "nl": "Vermogen (% van 16 kW)",
+        "de": "Leistung (% von 16 kW)"
+      }
+    }
+  ]
+}

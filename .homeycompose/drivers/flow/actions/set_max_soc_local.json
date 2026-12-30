@@ -1,0 +1,31 @@
+{
+  "title": {
+    "en": "Set the local charge ceiling",
+    "nl": "Stel het lokale laadplafond in",
+    "de": "Lokale Ladeobergrenze einstellen"
+  },
+  "titleFormatted": {
+    "en": "Set the local charge ceiling to [[limit]]%",
+    "nl": "Zet het lokale laadplafond op [[limit]]%",
+    "de": "Lokale Ladeobergrenze auf [[limit]] % stellen"
+  },
+  "hint": {
+    "en": "Relevant for: EVERY battery mode. Writes the station's own maximum SOC straight to the stick over Modbus, so it binds whatever mode is running - unlike the max charge power action, which only governs inside Force Charge. Set it below the current state of charge to stop a charge: measured on live hardware, a battery taking 2028 W fell to zero within twenty seconds, and the surplus went to the grid instead. It does not discharge the battery and does not change the operating mode, so the inverter keeps covering the house. Set 100 to release it again. Use this rather than a mode switch when speed matters: a mode change travels through the cloud and takes about four minutes. Local only - without a Modbus connection it fails with a clear message instead of falling back.",
+    "nl": "Relevant voor: ELKE batterijmodus. Schrijft de maximale SOC van de omvormer rechtstreeks naar de stick via Modbus, en geldt dus in welke modus hij ook draait - anders dan de actie voor max laadvermogen, die alleen binnen Force Charge werkt. Zet hem onder de huidige laadtoestand om het laden te stoppen: op draaiende hardware gemeten viel een accu die 2028 W opnam binnen twintig seconden terug naar nul, en ging het overschot naar het net. Hij ontlaadt de accu niet en wijzigt de bedrijfsmodus niet, dus de omvormer blijft je huis dekken. Zet 100 om hem weer vrij te geven. Gebruik dit in plaats van een moduswissel als snelheid telt: een moduswissel gaat via de cloud en duurt ongeveer vier minuten. Alleen lokaal - zonder Modbus-verbinding faalt hij met een duidelijke melding.",
+    "de": "Relevant für: JEDEN Batteriemodus. Schreibt den maximalen SOC der Station direkt über Modbus auf den Stick, er gilt also in jedem laufenden Modus - anders als die Aktion für die max. Ladeleistung, die nur in der Zwangsladung wirkt. Stelle ihn unter den aktuellen Ladezustand, um ein Laden zu stoppen: An echter Hardware gemessen fiel eine Batterie, die 2028 W aufnahm, binnen zwanzig Sekunden auf null, und der Überschuss ging stattdessen ins Netz. Die Batterie wird dadurch nicht entladen und der Betriebsmodus nicht geändert, der Wechselrichter versorgt das Haus also weiter. Stelle 100 ein, um wieder freizugeben. Nimm dies statt eines Moduswechsels, wenn es schnell gehen muss: Ein Moduswechsel läuft über die Cloud und dauert etwa vier Minuten. Nur lokal - ohne Modbus-Verbindung schlägt es mit einer klaren Meldung fehl, statt auszuweichen."
+  },
+  "args": [
+    {
+      "name": "limit",
+      "type": "number",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "title": {
+        "en": "Charge ceiling (%)",
+        "nl": "Laadplafond (%)",
+        "de": "Ladeobergrenze (%)"
+      }
+    }
+  ]
+}

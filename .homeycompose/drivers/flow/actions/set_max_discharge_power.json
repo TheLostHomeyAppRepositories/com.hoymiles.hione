@@ -1,0 +1,32 @@
+{
+  "title": {
+    "en": "Set max discharge power",
+    "nl": "Stel max ontlaadvermogen in",
+    "de": "Max. Entladeleistung einstellen"
+  },
+  "titleFormatted": {
+    "en": "Set max discharge power (Force Discharge) to [[power]]%",
+    "nl": "Stel max ontlaadvermogen (Force Discharge) in op [[power]]%",
+    "de": "Max. Entladeleistung (Zwangsentladung) auf [[power]] % stellen"
+  },
+  "hint": {
+    "en": "Replaced by \"Start selling down to a level\" and \"Limit discharge power (local, keeps mode)\", which work without the cloud. Existing Flows keep working.",
+    "nl": "Vervangen door \"Start verkopen tot een niveau\" en \"Begrens ontlaadvermogen (lokaal, modus blijft)\", die zonder cloud werken. Bestaande flows blijven werken.",
+    "de": "Ersetzt durch \"Verkaufen bis zu einem Stand starten\" und \"Entladeleistung begrenzen (lokal, Modus bleibt)\", die ohne Cloud funktionieren. Bestehende Flows funktionieren weiter."
+  },
+  "deprecated": true,
+  "args": [
+    {
+      "name": "power",
+      "type": "number",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "title": {
+        "en": "Max discharge power (%)",
+        "nl": "Max ontlaadvermogen (%)",
+        "de": "Max. Entladeleistung (%)"
+      }
+    }
+  ]
+}

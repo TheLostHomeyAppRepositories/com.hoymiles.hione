@@ -1,0 +1,15 @@
+{
+  "type": "number",
+  "title": {
+    "en": "Highest cell temperature",
+    "nl": "Hoogste celtemperatuur",
+    "de": "Höchste Zelltemperatur"
+  },
+  "units": "°C",
+  "insights": true,
+  "decimals": 1,
+  "getable": true,
+  "setable": false,
+  "uiComponent": "sensor",
+  "icon": "/assets/cell-temp.svg"
+}

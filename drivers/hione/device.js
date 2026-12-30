@@ -755,6 +755,7 @@ class HiOneDevice extends Device {
       // Before the plan: the charge cost of this poll is priced at the quarter
       // the last plan was made for, which is the one it flowed in.
       this._trackChargeCost(data);
+      this._trackLoad(data);
       await this._refreshPricePlan();
       await this._applyCloudMarkers(data.source);
 
@@ -1066,11 +1067,7 @@ class HiOneDevice extends Device {
 
   /** startCharging to the level the price plan says the dear hours need. */
   async startChargingToPlan(power) {
-    const plan = await this.getPricePlan();
-    if (!plan || !Number.isFinite(plan.chargeTarget)) {
-      throw new Error(this.homey.__('errors.no_target'));
-    }
-    return this.startCharging(plan.chargeTarget, power);
+    return this.startCharging(await this.plannedChargeTarget(), power);
   }
 
   /**

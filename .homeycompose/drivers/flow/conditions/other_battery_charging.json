@@ -1,0 +1,12 @@
+{
+  "title": {
+    "en": "Another battery !{{is|is not}} charging",
+    "nl": "Een andere accu !{{laadt|laadt niet}}",
+    "de": "Eine andere Batterie !{{lädt|lädt nicht}}"
+  },
+  "hint": {
+    "en": "True while a Flow has recently reported another battery on this meter as charging. Charging this battery at the same time would buy the same energy twice; discharging into it would be a round trip for nothing.",
+    "nl": "Waar zolang een flow kort geleden heeft gemeld dat een andere accu op deze meter aan het laden is. Deze accu tegelijk laden koopt dezelfde energie twee keer; erin ontladen is een rondje voor niets.",
+    "de": "Wahr, solange ein Flow kürzlich gemeldet hat, dass eine andere Batterie an diesem Zähler lädt. Diese Batterie gleichzeitig zu laden würde dieselbe Energie zweimal kaufen; in sie hinein zu entladen wäre ein Hin und Zurück für nichts."
+  }
+}

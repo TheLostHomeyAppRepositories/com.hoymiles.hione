@@ -1,0 +1,22 @@
+[
+  {
+    "id": "choose_connection"
+  },
+  {
+    "id": "gateway_ip"
+  },
+  {
+    "id": "login_credentials"
+  },
+  {
+    "id": "list_devices",
+    "template": "list_devices",
+    "navigation": {
+      "next": "add_devices"
+    }
+  },
+  {
+    "id": "add_devices",
+    "template": "add_devices"
+  }
+]

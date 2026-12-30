@@ -12,6 +12,9 @@
  */
 
 const FrankPrices = require('../../../lib/FrankPrices');
+const PriceClock = require('../../../lib/prices/PriceClock');
+const PricePlanner = require('../../../lib/prices/PricePlanner');
+const WeatherOutlook = require('../../../lib/WeatherOutlook');
 const MarketPrices = require('../../../lib/MarketPrices');
 const ChargeCost = require('../../../lib/ChargeCost');
 
@@ -22,7 +25,8 @@ const ChargeCost = require('../../../lib/ChargeCost');
 const PRICE_REFRESH_MS = 60_000; // 1 min
 
 // Same idea for the charge target: a percent either way is not worth a write.
-const TARGET_TOLERANCE_PCT = 2;
+// The same margin the plan starts a charge at, so the two never disagree.
+const TARGET_TOLERANCE_PCT = PricePlanner.CHARGE_MARGIN_PCT;
 
 // The price moments a Flow can be started by, and the plan field behind each.
 const PRICE_MOMENTS = { buy: 'buyNow', sell: 'sellNow', peak: 'peakNow' };
@@ -37,6 +41,25 @@ const QUARTER_TICK_DELAY_MS = 3_000;
 // loses at most a few minutes of bookkeeping, not every poll a store write.
 const CHARGE_COST_WRITE_STEP = 0.001;
 const CHARGE_COST_WRITE_MS = 15 * 60_000;
+
+// Tomorrow's forecast changes slowly; asked again after this long, and only
+// while tomorrow's prices are not known yet.
+const WEATHER_REFRESH_MS = 3 * 3600_000;
+// One failed request is not a different forecast: ask again soon.
+const WEATHER_RETRY_MS = 15 * 60_000;
+
+// The measured house load is averaged over about this long. One kettle or oven
+// must not move the charge target, and with it start or end a buy moment.
+const LOAD_AVERAGE_MS = 60 * 60_000;
+
+// Battery mode 5 is Force Charge: the only mode a grid charge runs in.
+const FORCE_CHARGE_MODE = '5';
+
+// What 100% on the Force Charge limit is: the HiOne-16T's rated power. The
+// selling power setting is explained in the same terms (32% is about 5.1 kW).
+const RATED_CHARGE_KW = 16;
+// What the buy-moment Flow charges at when nothing else is known: 40% of 16 kW.
+const DEFAULT_CHARGE_KW = 6.4;
 
 // The price tiles that can keep the same value for hours or days. Insights
 // only logs a value that differs from the device's current one, and after a
@@ -145,21 +168,34 @@ class PricePlan {
    * day has no use for, and fills the room the sun was going to use for free.
    */
   async chargeToPlan() {
+    const target = await this.plannedChargeTarget();
+    const current = this.getCapabilityValue('hoymiles_reserve_soc_forcecharge');
+    if (Number.isFinite(current) && Math.abs(current - target) <= TARGET_TOLERANCE_PCT) {
+      this.log(`Charge target already ${current}% (plan says ${target}%) - no write`);
+      return null;
+    }
+
+    await this._hybrid.setReserveSocForMode(5, target);
+    this._refreshLocalSettings().catch(() => {});
+    this._scheduleLivePollBurst();
+    return target;
+  }
+
+  /**
+   * The level a grid charge may be aimed at now. With no buy moment ahead the
+   * plan's target is "where the battery is", which it shows as the higher of
+   * the charge and the Self-Consumption reserve. A charge is never started for
+   * that difference: it would buy at a price the plan turned down.
+   */
+  async plannedChargeTarget() {
     const plan = await this.getPricePlan();
     if (!plan || !Number.isFinite(plan.chargeTarget)) {
       throw new Error(this.homey.__('errors.no_target'));
     }
-
-    const current = this.getCapabilityValue('hoymiles_reserve_soc_forcecharge');
-    if (Number.isFinite(current) && Math.abs(current - plan.chargeTarget) <= TARGET_TOLERANCE_PCT) {
-      this.log(`Charge target already ${current}% (plan says ${plan.chargeTarget}%) - no write`);
-      return null;
-    }
-
-    await this._hybrid.setReserveSocForMode(5, plan.chargeTarget);
-    this._refreshLocalSettings().catch(() => {});
-    this._scheduleLivePollBurst();
-    return plan.chargeTarget;
+    const soc = this.getCapabilityValue('measure_battery');
+    return plan.targetIsCurrent && Number.isFinite(soc)
+      ? Math.min(plan.chargeTarget, Math.floor(soc))
+      : plan.chargeTarget;
   }
 
   /** Settings are kept in ct/kWh and percent; the plan works in EUR/kWh. */
@@ -172,32 +208,40 @@ class PricePlan {
     const capacity = this.getSetting('price_capacity_kwh');
     const tracked = this._chargeCostState();
     return {
-      ...this._batteryState(Number.isFinite(capacity) ? capacity : FrankPrices.DEFAULTS.capacityKwh),
+      ...this._batteryState(Number.isFinite(capacity) ? capacity : PricePlanner.DEFAULTS.capacityKwh),
       // What the charge on board cost; FrankPrices falls back to the cheapest
       // slot of the last 24 hours when it is not known.
       chargeCost: tracked && Number.isFinite(tracked.avg) ? tracked.avg : undefined,
-      wearCost:   cents('price_wear_cost',  FrankPrices.DEFAULTS.wearCost),
-      minMargin:  cents('price_min_margin', FrankPrices.DEFAULTS.minMargin),
-      buyBand:    cents('price_buy_band',   FrankPrices.DEFAULTS.buyBand),
-      sellBand:   cents('price_sell_band',  FrankPrices.DEFAULTS.sellBand),
+      wearCost:   cents('price_wear_cost',  PricePlanner.DEFAULTS.wearCost),
+      minMargin:  cents('price_min_margin', PricePlanner.DEFAULTS.minMargin),
+      buyBand:    cents('price_buy_band',   PricePlanner.DEFAULTS.buyBand),
+      sellBand:   cents('price_sell_band',  PricePlanner.DEFAULTS.sellBand),
       // What an exported kWh earns: the all-in price minus the fees while the
       // Netherlands nets, the market price minus the export fee everywhere
-      // else and from 2027 (FrankPrices.exportValue decides per quarter).
-      feedInPenalty: cents('price_feed_in_penalty', FrankPrices.DEFAULTS.feedInPenalty),
-      exportFee:  cents('price_export_fee', FrankPrices.DEFAULTS.exportFee),
-      exportVat:  cents('price_export_vat', FrankPrices.DEFAULTS.exportVat),
+      // else and from 2027 (SlotJudge.exportValue decides per quarter).
+      feedInPenalty: cents('price_feed_in_penalty', PricePlanner.DEFAULTS.feedInPenalty),
+      exportFee:  cents('price_export_fee', PricePlanner.DEFAULTS.exportFee),
+      exportVat:  cents('price_export_vat', PricePlanner.DEFAULTS.exportVat),
       sellKw:     Number.isFinite(this.getSetting('price_sell_kw'))
         ? this.getSetting('price_sell_kw')
-        : FrankPrices.DEFAULTS.sellKw,
+        : PricePlanner.DEFAULTS.sellKw,
+      chargeKw:   this._plannedChargeKw(),
+      charging:   this._isForceCharging(),
+      reserveSoc: this._selfUseReserve(),
+      ...this._weatherOptions(),
+      buyTolerance: cents('price_buy_tolerance', PricePlanner.DEFAULTS.buyTolerance),
       floorSoc:   Number.isFinite(this.getSetting('price_floor_soc'))
         ? this.getSetting('price_floor_soc')
-        : FrankPrices.DEFAULTS.floorSoc,
+        : PricePlanner.DEFAULTS.floorSoc,
+      maxChargeTarget: Number.isFinite(this.getSetting('price_max_charge_target'))
+        ? this.getSetting('price_max_charge_target')
+        : PricePlanner.DEFAULTS.maxChargeTarget,
       capacityKwh: Number.isFinite(this.getSetting('price_capacity_kwh'))
         ? this.getSetting('price_capacity_kwh')
-        : FrankPrices.DEFAULTS.capacityKwh,
+        : PricePlanner.DEFAULTS.capacityKwh,
       efficiency: Number.isFinite(roundTrip) && roundTrip > 0
         ? roundTrip / 100
-        : FrankPrices.DEFAULTS.efficiency,
+        : PricePlanner.DEFAULTS.efficiency,
     };
   }
 
@@ -222,6 +266,8 @@ class PricePlan {
     const floor = Number.isFinite(configured) ? configured : 30;
     if (Number.isFinite(soc)) {
       state.usableKwh = Math.max(0, (soc - floor) / 100 * capacityKwh);
+      // The buy moments count what is missing up to the target, also below the floor.
+      state.socPct = soc;
     }
     // The load reading is taken at the grid connection, so anything else on the
     // meter lands in it — here a set of batteries traded by the supplier on a
@@ -230,8 +276,110 @@ class PricePlan {
     // configured figure overrides the measurement for exactly that reason.
     const assumed = this.getSetting('price_load_kw');
     if (Number.isFinite(assumed) && assumed > 0) state.loadKw = assumed;
+    else if (Number.isFinite(this._averageLoadKw)) state.loadKw = this._averageLoadKw;
     else if (Number.isFinite(load)) state.loadKw = load / 1000;
     return state;
+  }
+
+  /**
+   * Book one poll into the running average of the house load. Each reading
+   * weighs by the time since the one before it, so the pace of the polls does
+   * not matter and a long gap counts mostly as the new reading.
+   */
+  _trackLoad(data, now = Date.now()) {
+    if (!data || !Number.isFinite(data.loadPower)) return;
+    const kw = data.loadPower / 1000;
+    if (!Number.isFinite(this._averageLoadKw)) {
+      this._averageLoadKw = kw;
+    } else {
+      const weight = 1 - Math.exp(-Math.max(0, now - this._averageLoadAt) / LOAD_AVERAGE_MS);
+      this._averageLoadKw += weight * (kw - this._averageLoadKw);
+    }
+    this._averageLoadAt = now;
+  }
+
+  /** Whether the battery is in Force Charge, the mode a grid charge runs in. */
+  _isForceCharging() {
+    return String(this.getCapabilityValue('hoymiles_battery_mode')) === FORCE_CHARGE_MODE;
+  }
+
+  /**
+   * What a buy moment charges at, in kW. During a Force Charge the limit that
+   * is set counts (a Flow may have turned it down for the car). Between charges
+   * it says nothing - some leave it at 100%, others park it at 0 as an off
+   * switch - and the setting says what the buy-moment Flow will use.
+   */
+  _plannedChargeKw() {
+    const limit = this.getCapabilityValue('hoymiles_max_charge_power_value');
+    if (this._isForceCharging() && Number.isFinite(limit) && limit > 0) return limit / 100 * RATED_CHARGE_KW;
+    const configured = this.getSetting('price_charge_kw');
+    return Number.isFinite(configured) && configured > 0 ? configured : DEFAULT_CHARGE_KW;
+  }
+
+  /** The Self-Consumption reserve the battery sits at now, in %, or undefined. */
+  _selfUseReserve() {
+    const tile = this.getCapabilityValue('hoymiles_reserve_soc_selfuse_value');
+    if (Number.isFinite(tile)) return tile;
+    const slider = this.getCapabilityValue('hoymiles_reserve_soc_selfuse');
+    return Number.isFinite(slider) ? slider : undefined;
+  }
+
+  /**
+   * What the weather says about tomorrow, for the plan: a dear day expected,
+   * and by how much the target goes up. Empty when switched off, when the
+   * forecast is not for tomorrow in this zone, or when the day does not look dear.
+   */
+  _weatherOptions(now = Date.now()) {
+    if (this.getSetting('price_weather_enabled') !== true) return {};
+    const weather = this._weather;
+    if (!weather || !weather.summary || weather.zone !== this._priceZone) return {};
+    if (weather.date !== PriceClock.localDate(new Date(PriceClock.nextDayStart(now)))) return {};
+    const setting = (key, fallback) => (Number.isFinite(this.getSetting(key)) ? this.getSetting(key) : fallback);
+    const dear = WeatherOutlook.isDear(weather.summary, {
+      windMs: setting('price_weather_wind', WeatherOutlook.DEFAULTS.windMs),
+      sunKwh: setting('price_weather_sun', WeatherOutlook.DEFAULTS.sunKwh),
+    });
+    if (!dear) return {};
+    return {
+      expectDearTomorrow: true,
+      weatherBoostPct: setting('price_weather_boost', WeatherOutlook.DEFAULTS.boostPct),
+    };
+  }
+
+  /**
+   * Fetch tomorrow's forecast for the bidding zone, at most every few hours
+   * and only while it can matter: switched on, and tomorrow not priced yet.
+   * Never throws and never waits for the plan. A failure keeps the forecast
+   * already in hand for that day and is retried after a quarter of an hour.
+   */
+  async _refreshWeather(now = Date.now()) {
+    if (this.getSetting('price_weather_enabled') !== true || !this._priceZone) return;
+    if (this._pricePlan && this._pricePlan.tomorrowLow !== null && this._pricePlan.tomorrowLow !== undefined) return;
+    const date = PriceClock.localDate(new Date(PriceClock.nextDayStart(now)));
+    const zone = this._priceZone;
+    // A forecast for another day or another zone says nothing about this one.
+    const known = this._weather && this._weather.date === date && this._weather.zone === zone
+      ? this._weather : null;
+    if (known && now < known.nextAt) return;
+    if (this._weatherInFlight) return;
+    this._weatherInFlight = this._fetchWeather(zone, date)
+      .then((summary) => {
+        this._weather = { date, zone, nextAt: now + WEATHER_REFRESH_MS, summary };
+        if (summary) {
+          this.log(`[Weather] ${date}: wind ${summary.windMs.toFixed(1)} m/s at 100 m, sun ${summary.sunKwh.toFixed(2)} kWh/m2`);
+        }
+      })
+      .catch((err) => {
+        this._weather = { date, zone, nextAt: now + WEATHER_RETRY_MS, summary: known ? known.summary : null };
+        this.error('Weather forecast failed: ' + err.message);
+      })
+      .finally(() => { this._weatherInFlight = null; });
+    await this._weatherInFlight;
+  }
+
+  /** Apart, so a test can stand in for the network. */
+  async _fetchWeather(zone, date) {
+    return WeatherOutlook.fetchDay(zone, date);
   }
 
   async _refreshPricePlan({ force = false } = {}) {
@@ -251,6 +399,8 @@ class PricePlan {
   }
 
   async _doRefreshPricePlan() {
+    // In the background: the forecast is for the next plan, never this one's wait.
+    this._refreshWeather().catch(() => {});
     const plan = await this.getPricePlan().catch((err) => {
       this.error('Price plan failed: ' + err.message);
       return null;
@@ -282,7 +432,7 @@ class PricePlan {
 
     const ct = (value) => Math.round(value * 1000) / 10;
     await this._setCapabilitySafe('hoymiles_price_now',        ct(plan.priceNow));
-    await this._setCapabilitySafe('hoymiles_price_market_now', ct(plan.marketNow));
+    await this._setCapabilitySafe('hoymiles_price_market_now', ct(plan.feedInNow));
     await this._setCapabilitySafe('hoymiles_price_charge_target', plan.chargeTarget);
     await this._setCapabilitySafe('hoymiles_price_low_today',  ct(plan.dayLow));
     await this._setCapabilitySafe('hoymiles_price_high_today', ct(plan.dayHigh));
@@ -294,7 +444,7 @@ class PricePlan {
     // The cheapest quarter still to come, today or tomorrow, and when it starts.
     await this._setCapabilitySafe('hoymiles_price_low_ahead', ct(plan.lowAhead));
     await this._setCapabilitySafe('hoymiles_price_low_ahead_time',
-      FrankPrices.clockText(plan.lowAheadFrom, this._clockTimeZone()));
+      PriceClock.clockText(plan.lowAheadFrom, this._clockTimeZone()));
     // What the charge on board cost (tracked, or the fallback estimate).
     await this._setCapabilitySafe('hoymiles_price_charge_cost', ct(plan.costBasis));
     await this._firePriceMomentTriggers(plan);
@@ -393,10 +543,10 @@ class PricePlan {
       throw new Error(this.homey.__('errors.no_prices'));
     }
     const n = Math.max(1, Math.round(Number(count) || 0));
-    const until = FrankPrices.nextClockTime(at, time, this._clockTimeZone());
+    const until = PriceClock.nextClockTime(at, time, this._clockTimeZone());
     const { chosen, known } = await this._prices.cheapestQuarters(n, until, at);
     if (!known) throw new Error(this.homey.__('errors.no_prices'));
-    return chosen.has(FrankPrices.quarterStart(at));
+    return chosen.has(PriceClock.quarterStart(at));
   }
 
   /**
@@ -406,7 +556,7 @@ class PricePlan {
   async priceIsNeededForEnergy(kwh, kw, time, at = Date.now()) {
     if (!(Number(kwh) > 0)) return false;
     if (!(Number(kw) > 0)) throw new Error(this.homey.__('errors.invalid_power'));
-    return this.priceIsCheapestQuarter(FrankPrices.quartersFor(Number(kwh), Number(kw)), time, at);
+    return this.priceIsCheapestQuarter(PriceClock.quartersFor(Number(kwh), Number(kw)), time, at);
   }
 
   /** Wake up just after every quarter boundary, for as long as the device lives. */
@@ -434,7 +584,7 @@ class PricePlan {
    * decides for itself, with its own count and time, whether this one counts.
    */
   async _onQuarter(now = Date.now()) {
-    const from = FrankPrices.quarterStart(now);
+    const from = PriceClock.quarterStart(now);
     if (this._lastQuarterTick === from) return;
     this._lastQuarterTick = from;
     await this._refreshPricePlan({ force: true });
@@ -487,6 +637,45 @@ class PricePlan {
     // dear morning), so "buy" shows what is being paid now and "hold" the
     // price of the next buy moment, when there is one.
     const buyCeiling = plan.dayLow + (this._priceOptions().buyBand || 0);
+    // With buy moments by energy the tile says how much charging is left, and
+    // until when: "Charging: 13 quarters until 06:45", "Wait for 44.3 (9 quarters
+    // needed)". Only for a buy before the window's deadline; past it the band
+    // verdict decided, and the plain text says so.
+    const window = plan.buyWindow;
+    const clock = (ms) => PriceClock.clockText(ms, this._clockTimeZone());
+    const say = (key, values) => Object.entries(values).reduce(
+      (text, [name, value]) => text.replace(`{{${name}}}`, value), String(this.homey.__(key)));
+    // Every line says why: what the charge is for, what is held for, and when
+    // there is nothing to gain, that the target is simply where the battery is.
+    if (plan.weatherBoostPct > 0 && (plan.action === 'buy' || plan.action === 'hold')) {
+      return say('price.weather', { pct: String(plan.weatherBoostPct) });
+    }
+    if (plan.action === 'buy' && plan.buyRun && window && Number.isFinite(window.peakFrom)
+        && Number.isFinite(window.peakPrice)) {
+      const tomorrow = PriceClock.localDate(new Date(window.peakFrom)) !== PriceClock.localDate(new Date(plan.from));
+      return say(tomorrow ? 'price.buy_for_tomorrow' : 'price.buy_for', {
+        from: clock(plan.buyRun.from),
+        till: clock(plan.buyRun.till),
+        time: clock(window.peakFrom),
+        price: this._formatCents(window.peakPrice),
+      });
+    }
+    if (plan.action === 'keep' && plan.holdFor) {
+      return say('price.keep', { time: clock(plan.holdFor.from), price: this._formatCents(plan.holdFor.price) });
+    }
+    if (plan.action === 'use') return say('price.use', { price: this._formatCents(plan.priceNow) });
+    if (plan.action === 'flat' && plan.targetIsCurrent) return say('price.flat_current', {});
+    if (window && plan.action === 'buy' && window.buyQuarters > 0) {
+      return String(this.homey.__('price.buy_window'))
+        .replace('{{count}}', String(window.buyQuarters))
+        .replace('{{time}}', PriceClock.clockText(window.until, this._clockTimeZone()));
+    }
+    if (window && plan.action === 'hold' && window.quartersNeeded > 0
+        && Number.isFinite(plan.nextBuyPrice) && plan.nextBuyFrom < window.until) {
+      return String(this.homey.__('price.hold_window'))
+        .replace('{{price}}', this._formatCents(plan.nextBuyPrice))
+        .replace('{{count}}', String(window.quartersNeeded));
+    }
     let price = plan.dischargeFloor;
     if (plan.action === 'buy') price = plan.priceNow;
     else if (plan.action === 'hold') price = Number.isFinite(plan.nextBuyPrice) ? plan.nextBuyPrice : buyCeiling;

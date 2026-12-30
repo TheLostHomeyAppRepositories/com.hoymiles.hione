@@ -1,0 +1,15 @@
+{
+  "type": "number",
+  "title": {
+    "en": "Min discharge level",
+    "nl": "Min ontlaadniveau",
+    "de": "Min. Entladestand"
+  },
+  "units": "%",
+  "insights": false,
+  "decimals": 0,
+  "getable": true,
+  "setable": false,
+  "uiComponent": "sensor",
+  "icon": "/assets/battery-floor.svg"
+}

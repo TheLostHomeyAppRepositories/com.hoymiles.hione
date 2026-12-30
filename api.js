@@ -522,7 +522,7 @@ module.exports = {
       for (const d of paused) d.pausePolling();
     } catch (_) { /* no devices yet */ }
 
-    let registers = {};
+    const registers = {};
     let reachable = false;
     let expected  = 0;
     try {

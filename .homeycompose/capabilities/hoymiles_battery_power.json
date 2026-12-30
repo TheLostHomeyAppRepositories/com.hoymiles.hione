@@ -1,0 +1,14 @@
+{
+  "type": "number",
+  "title": {
+    "en": "Battery power (retired)",
+    "nl": "Accuvermogen (vervallen)",
+    "de": "Batterieleistung (abgelöst)"
+  },
+  "units": "W",
+  "insights": false,
+  "decimals": 1,
+  "getable": true,
+  "setable": false,
+  "uiComponent": null
+}

@@ -1,0 +1,682 @@
+[
+  {
+    "id": "connection_mode",
+    "type": "dropdown",
+    "label": {
+      "en": "Connection",
+      "nl": "Verbinding",
+      "de": "Verbindung"
+    },
+    "hint": {
+      "en": "Cloud only is for an installation whose DTS stick is NOT on this network, for example a second station on the same S-Miles account. The device then never talks to a local stick - not even the address from the app settings, which belongs to your own installation - and shows only what the cloud supplies. Actions that need the stick (start charging or selling, per-mode reserve of a mode that is not active, local power limits) refuse with a message. Switching changes the tiles on the device card.",
+      "nl": "Alleen cloud is voor een installatie waarvan de DTS-stick NIET op dit netwerk zit, bijvoorbeeld een tweede station op hetzelfde S-Miles-account. Het apparaat praat dan nooit met een lokale stick - ook niet met het adres uit de app-instellingen, want dat is van je eigen installatie - en toont alleen wat de cloud levert. Acties die de stick nodig hebben (laden of verkopen starten, de reserve van een modus die niet actief is, lokale vermogensgrenzen) weigeren met een melding. Omschakelen past de tegels op de apparaatkaart aan.",
+      "de": "Nur Cloud ist für eine Anlage gedacht, deren DTS-Stick NICHT in diesem Netzwerk hängt, zum Beispiel eine zweite Station im selben S-Miles-Konto. Das Gerät spricht dann nie mit einem lokalen Stick - auch nicht mit der Adresse aus den App-Einstellungen, die zu deiner eigenen Anlage gehört - und zeigt nur, was die Cloud liefert. Aktionen, die den Stick brauchen (Laden oder Verkaufen starten, Reserve eines nicht aktiven Modus, lokale Leistungsgrenzen), lehnen mit einer Meldung ab. Beim Umschalten ändern sich die Kacheln auf der Gerätekarte."
+    },
+    "value": "auto",
+    "values": [
+      {
+        "id": "auto",
+        "label": {
+          "en": "Local (Modbus) with cloud top-up",
+          "nl": "Lokaal (Modbus) met cloud als aanvulling",
+          "de": "Lokal (Modbus) mit Ergänzung aus der Cloud"
+        }
+      },
+      {
+        "id": "cloud",
+        "label": {
+          "en": "Cloud only (no local stick)",
+          "nl": "Alleen cloud (geen lokale stick)",
+          "de": "Nur Cloud (kein lokaler Stick)"
+        }
+      }
+    ]
+  },
+  {
+    "id": "gateway_ip",
+    "type": "text",
+    "label": {
+      "en": "Gateway/DTS IP Address (optional)",
+      "nl": "Gateway/DTS IP-adres (optioneel)",
+      "de": "IP-Adresse des Gateways/DTS (optional)"
+    },
+    "hint": {
+      "en": "Local LAN IP of the DTS-WL-G3 stick or HiBox gateway (e.g. 192.168.1.100). Leave empty to use the address on the app settings page; only when no address is known anywhere does the app fall back to cloud only. If the address here does not answer, the app finds the stick again by itself and carries on with the one that works — this field is NOT updated then, so it can show an address that is not in use.",
+      "nl": "Lokaal LAN IP-adres van de DTS-WL-G3 stick of HiBox gateway (bijv. 192.168.1.100). Leeg laten om het adres van de app-instellingenpagina te gebruiken; pas als er nergens een adres bekend is, valt de app terug op alleen de cloud. Antwoordt het adres hier niet, dan zoekt de app de stick zelf terug en praat verder op het adres dat wél werkt — dit veld wordt dan NIET bijgewerkt en kan dus een adres tonen dat niet in gebruik is.",
+      "de": "Lokale LAN-IP des DTS-WL-G3-Sticks oder HiBox-Gateways (z. B. 192.168.1.100). Leer lassen, um die Adresse von der Seite mit den App-Einstellungen zu verwenden; nur wenn nirgends eine Adresse bekannt ist, weicht die App auf reinen Cloud-Betrieb aus. Antwortet die Adresse hier nicht, findet die App den Stick selbst wieder und arbeitet mit der funktionierenden weiter — dieses Feld wird dann NICHT aktualisiert und kann also eine Adresse zeigen, die nicht verwendet wird."
+    },
+    "value": ""
+  },
+  {
+    "id": "cloud_api_url",
+    "type": "text",
+    "label": {
+      "en": "Cloud API URL",
+      "nl": "Cloud API URL",
+      "de": "Cloud-API-URL"
+    },
+    "hint": {
+      "en": "Base URL of the S-Miles Cloud API (default: https://neapi.hoymiles.com). Only change this if Hoymiles migrates to a different endpoint.",
+      "nl": "Basis-URL van de S-Miles Cloud API (standaard: https://neapi.hoymiles.com). Wijzig dit alleen als Hoymiles naar een ander endpoint migreert.",
+      "de": "Basis-URL der S-Miles-Cloud-API (Standard: https://neapi.hoymiles.com). Nur ändern, wenn Hoymiles auf einen anderen Endpunkt umzieht."
+    },
+    "value": "https://neapi.hoymiles.com"
+  },
+  {
+    "id": "station_id",
+    "type": "text",
+    "label": {
+      "en": "Station ID (optional)",
+      "nl": "Station-ID (optioneel)",
+      "de": "Stations-ID (optional)"
+    },
+    "hint": {
+      "en": "Only needed for devices added with the local-only option: those have no station linked, so cloud data (grid, load, smart port, energy totals, battery mode) stays empty. Enter the station ID from the S-Miles portal URL to enable it, together with the cloud login on the app settings page.",
+      "nl": "Alleen nodig voor apparaten die lokaal-only zijn toegevoegd: die hebben geen station gekoppeld, waardoor cloudgegevens (net, verbruik, smartport, energietotalen, batterijmodus) leeg blijven. Vul hier het station-ID uit de S-Miles portal-URL in, samen met de cloud-login op de app-instellingenpagina.",
+      "de": "Nur nötig für Geräte, die mit der Option \"nur lokal\" hinzugefügt wurden: Sie haben keine verknüpfte Station, daher bleiben Cloud-Daten (Netz, Verbrauch, Smart Port, Energiesummen, Batteriemodus) leer. Trage die Stations-ID aus der URL des S-Miles-Portals ein, um sie zu aktivieren, zusammen mit dem Cloud-Login auf der Seite mit den App-Einstellungen."
+    },
+    "value": ""
+  },
+  {
+    "id": "poll_interval",
+    "type": "number",
+    "label": {
+      "en": "Poll interval (seconds)",
+      "nl": "Poll-interval (seconden)",
+      "de": "Abfrageintervall (Sekunden)"
+    },
+    "hint": {
+      "en": "How often to fetch data (30–300 seconds). Default: 60.",
+      "nl": "Hoe vaak data ophalen (30–300 seconden). Standaard: 60.",
+      "de": "Wie oft Daten abgerufen werden (30–300 Sekunden). Standard: 60."
+    },
+    "value": 60,
+    "min": 30,
+    "max": 300
+  },
+  {
+    "type": "group",
+    "label": {
+      "en": "Price plan (day-ahead prices)",
+      "nl": "Prijsplan (dagprijzen)",
+      "de": "Preisplan (Day-Ahead-Preise)"
+    },
+    "children": [
+      {
+        "id": "price_enabled",
+        "type": "checkbox",
+        "label": {
+          "en": "Follow day-ahead prices",
+          "nl": "Dagprijzen volgen",
+          "de": "Day-Ahead-Preisen folgen"
+        },
+        "value": true,
+        "hint": {
+          "en": "Fetches the day-ahead prices for your country and works out the day plan. No account or key needed. In the Netherlands these are Frank Energie's public all-in prices, usable with any supplier because the market price is the same for all; when Frank cannot be reached, dynamisch-tarief.nl stands in automatically. Elsewhere it is the market price from Energy-Charts plus the surcharge and VAT you enter below.",
+          "nl": "Haalt de dagprijzen voor jouw land op en rekent het dagplan uit. Geen account of sleutel nodig. In Nederland zijn dat de publieke all-in prijzen van Frank Energie, bruikbaar bij elke leverancier omdat de marktprijs voor iedereen gelijk is; is Frank niet bereikbaar, dan springt dynamisch-tarief.nl automatisch in. Elders is het de marktprijs van Energy-Charts plus de opslag en btw die je hieronder invult.",
+          "de": "Ruft die Day-Ahead-Preise für dein Land ab und berechnet den Tagesplan. Kein Konto oder Schlüssel nötig. In den Niederlanden sind das die öffentlichen All-in-Preise von Frank Energie, nutzbar bei jedem Anbieter, weil der Marktpreis für alle gleich ist; ist Frank nicht erreichbar, springt automatisch dynamisch-tarief.nl ein. Anderswo ist es der Marktpreis von Energy-Charts plus Aufschlag und Mehrwertsteuer, die du unten einträgst."
+        }
+      },
+      {
+        "id": "price_zone",
+        "type": "dropdown",
+        "label": {
+          "en": "Country / price zone",
+          "nl": "Land / prijszone",
+          "de": "Land / Preiszone"
+        },
+        "value": "auto",
+        "values": [
+          {
+            "id": "auto",
+            "label": {
+              "en": "Automatic (from Homey's time zone)",
+              "nl": "Automatisch (uit de tijdzone van Homey)",
+              "de": "Automatisch (aus Homeys Zeitzone)"
+            }
+          },
+          {
+            "id": "NL",
+            "label": {
+              "en": "Netherlands (Frank Energie)",
+              "nl": "Nederland (Frank Energie)",
+              "de": "Niederlande (Frank Energie)"
+            }
+          },
+          {
+            "id": "DE-LU",
+            "label": {
+              "en": "Germany / Luxembourg",
+              "nl": "Duitsland / Luxemburg",
+              "de": "Deutschland / Luxemburg"
+            }
+          },
+          {
+            "id": "AT",
+            "label": {
+              "en": "Austria",
+              "nl": "Oostenrijk",
+              "de": "Österreich"
+            }
+          },
+          {
+            "id": "BE",
+            "label": {
+              "en": "Belgium",
+              "nl": "België",
+              "de": "Belgien"
+            }
+          },
+          {
+            "id": "FR",
+            "label": {
+              "en": "France",
+              "nl": "Frankrijk",
+              "de": "Frankreich"
+            }
+          },
+          {
+            "id": "CH",
+            "label": {
+              "en": "Switzerland",
+              "nl": "Zwitserland",
+              "de": "Schweiz"
+            }
+          },
+          {
+            "id": "PL",
+            "label": {
+              "en": "Poland",
+              "nl": "Polen",
+              "de": "Polen"
+            }
+          },
+          {
+            "id": "CZ",
+            "label": {
+              "en": "Czechia",
+              "nl": "Tsjechië",
+              "de": "Tschechien"
+            }
+          },
+          {
+            "id": "HU",
+            "label": {
+              "en": "Hungary",
+              "nl": "Hongarije",
+              "de": "Ungarn"
+            }
+          },
+          {
+            "id": "SI",
+            "label": {
+              "en": "Slovenia",
+              "nl": "Slovenië",
+              "de": "Slowenien"
+            }
+          },
+          {
+            "id": "DK1",
+            "label": {
+              "en": "Denmark West (DK1)",
+              "nl": "Denemarken West (DK1)",
+              "de": "Dänemark West (DK1)"
+            }
+          },
+          {
+            "id": "DK2",
+            "label": {
+              "en": "Denmark East (DK2)",
+              "nl": "Denemarken Oost (DK2)",
+              "de": "Dänemark Ost (DK2)"
+            }
+          },
+          {
+            "id": "NO2",
+            "label": {
+              "en": "Norway South (NO2)",
+              "nl": "Noorwegen Zuid (NO2)",
+              "de": "Norwegen Süd (NO2)"
+            }
+          },
+          {
+            "id": "SE4",
+            "label": {
+              "en": "Sweden South (SE4)",
+              "nl": "Zweden Zuid (SE4)",
+              "de": "Schweden Süd (SE4)"
+            }
+          },
+          {
+            "id": "IT-North",
+            "label": {
+              "en": "Italy North",
+              "nl": "Italië Noord",
+              "de": "Italien Nord"
+            }
+          }
+        ],
+        "hint": {
+          "en": "Which day-ahead prices the plan uses. Automatic takes the country from Homey's time zone: a Dutch Homey gets Frank Energie, a German one the German market price, and so on. Countries with several price zones (Denmark, Norway, Sweden, Italy) cannot be told apart that way - pick the zone yourself, or the price tile asks you to.",
+          "nl": "Welke dagprijzen het plan gebruikt. Automatisch haalt het land uit de tijdzone van Homey: een Nederlandse Homey krijgt Frank Energie, een Duitse de Duitse marktprijs, enzovoort. Landen met meerdere prijszones (Denemarken, Noorwegen, Zweden, Italië) zijn zo niet te onderscheiden - kies de zone dan zelf, anders vraagt de prijstegel erom.",
+          "de": "Welche Day-Ahead-Preise der Plan verwendet. Automatisch nimmt das Land aus Homeys Zeitzone: Ein niederländischer Homey bekommt Frank Energie, ein deutscher den deutschen Marktpreis und so weiter. Länder mit mehreren Preiszonen (Dänemark, Norwegen, Schweden, Italien) lassen sich so nicht unterscheiden - wähle die Zone dann selbst, sonst bittet die Preiskachel darum."
+        }
+      },
+      {
+        "id": "price_surcharge",
+        "type": "number",
+        "label": {
+          "en": "Surcharge on the market price (ct/kWh, not for NL)",
+          "nl": "Opslag op de marktprijs (ct/kWh, niet voor NL)",
+          "de": "Aufschlag auf den Marktpreis (ct/kWh, nicht für NL)"
+        },
+        "value": 0,
+        "min": 0,
+        "max": 100,
+        "hint": {
+          "en": "Outside the Netherlands the app only gets the bare market price. Enter what your contract adds per kWh before VAT: energy taxes, grid fees and the supplier markup. It is added to every quarter, and the plan also counts it as lost on every exported kWh, because feeding in does not earn taxes and fees back. Not used with Frank Energie, whose prices already include everything.",
+          "nl": "Buiten Nederland krijgt de app alleen de kale marktprijs. Vul in wat je contract daar per kWh bovenop zet vóór btw: energiebelasting, netkosten en de opslag van de leverancier. Dit komt bij elk kwartier, en het plan rekent het ook als verlies op elke teruggeleverde kWh, want terugleveren verdient belasting en netkosten niet terug. Niet gebruikt bij Frank Energie, daar zit alles al in de prijs.",
+          "de": "Außerhalb der Niederlande bekommt die App nur den reinen Marktpreis. Trage ein, was dein Vertrag pro kWh vor Mehrwertsteuer aufschlägt: Stromsteuer, Abgaben, Netzentgelte und den Aufschlag des Anbieters. Das kommt auf jede Viertelstunde, und der Plan rechnet es auch bei jeder eingespeisten kWh als Verlust, weil Einspeisen Steuern und Entgelte nicht zurückbringt. Bei Frank Energie nicht verwendet, dort ist alles schon im Preis enthalten."
+        }
+      },
+      {
+        "id": "price_vat",
+        "type": "number",
+        "label": {
+          "en": "VAT (%, not for NL)",
+          "nl": "Btw (%, niet voor NL)",
+          "de": "Mehrwertsteuer (%, nicht für NL)"
+        },
+        "value": 0,
+        "min": 0,
+        "max": 30,
+        "hint": {
+          "en": "VAT on electricity in your country, applied to the market price plus the surcharge above. Not used with Frank Energie.",
+          "nl": "De btw op stroom in jouw land, gerekend over de marktprijs plus de opslag hierboven. Niet gebruikt bij Frank Energie.",
+          "de": "Die Mehrwertsteuer auf Strom in deinem Land, gerechnet auf den Marktpreis plus den Aufschlag oben. Bei Frank Energie nicht verwendet."
+        }
+      },
+      {
+        "id": "price_wear_cost",
+        "type": "number",
+        "label": {
+          "en": "Battery wear (ct/kWh)",
+          "nl": "Accuslijtage (ct/kWh)",
+          "de": "Batterieverschleiß (ct/kWh)"
+        },
+        "value": 6,
+        "min": 0,
+        "max": 50,
+        "hint": {
+          "en": "System cost divided by the warranted throughput. Every stored kWh has to earn this back first.",
+          "nl": "Systeemkosten gedeeld door de gegarandeerde doorzet. Elke opgeslagen kWh moet dit eerst terugverdienen.",
+          "de": "Systemkosten geteilt durch den garantierten Energiedurchsatz. Jede gespeicherte kWh muss das zuerst wieder einspielen."
+        }
+      },
+      {
+        "id": "price_round_trip",
+        "type": "number",
+        "label": {
+          "en": "Round trip efficiency (%)",
+          "nl": "Retourrendement (%)",
+          "de": "Wirkungsgrad hin und zurück (%)"
+        },
+        "value": 90,
+        "min": 50,
+        "max": 100,
+        "hint": {
+          "en": "What comes back out of every kWh you put in.",
+          "nl": "Wat er van elke ingeladen kWh weer uit komt.",
+          "de": "Was von jeder eingeladenen kWh wieder herauskommt."
+        }
+      },
+      {
+        "id": "price_min_margin",
+        "type": "number",
+        "label": {
+          "en": "Required margin (ct/kWh)",
+          "nl": "Gevraagde marge (ct/kWh)",
+          "de": "Geforderte Marge (ct/kWh)"
+        },
+        "value": 5,
+        "min": 0,
+        "max": 50,
+        "hint": {
+          "en": "What has to be left over on top of break-even before the battery moves at all.",
+          "nl": "Wat er bovenop de break-even moet overblijven voordat de accu uberhaupt in beweging komt.",
+          "de": "Was über die Gewinnschwelle hinaus übrig bleiben muss, bevor sich die Batterie überhaupt bewegt."
+        }
+      },
+      {
+        "id": "price_buy_band",
+        "type": "number",
+        "label": {
+          "en": "Buy band (ct/kWh)",
+          "nl": "Koopband (ct/kWh)",
+          "de": "Kaufband (ct/kWh)"
+        },
+        "value": 2,
+        "min": 0,
+        "max": 50,
+        "hint": {
+          "en": "How far above the cheapest price ahead still counts as a buy moment, when the plan does not know how much charge is missing (no state of charge or no charge target yet). Otherwise the buy moments are the cheapest quarters the missing charge needs before the next expensive stretch, plus the buy tolerance.",
+          "nl": "Hoever boven de goedkoopste prijs die nog komt nog als koopmoment telt, als het plan niet weet hoeveel lading er ontbreekt (nog geen laadniveau of laaddoel). Anders zijn de koopmomenten de goedkoopste kwartieren die de ontbrekende lading nodig heeft vóór de volgende dure periode, plus de kooptolerantie.",
+          "de": "Wie weit über dem günstigsten kommenden Preis noch als Kaufmoment zählt, wenn der Plan nicht weiß, wie viel Ladung fehlt (noch kein Ladestand oder Ladeziel). Sonst sind die Kaufmomente die günstigsten Viertelstunden, die die fehlende Ladung vor der nächsten teuren Phase braucht, plus die Kauftoleranz."
+        }
+      },
+      {
+        "id": "price_sell_band",
+        "type": "number",
+        "label": {
+          "en": "Sell band (ct/kWh)",
+          "nl": "Verkoopband (ct/kWh)",
+          "de": "Verkaufsband (ct/kWh)"
+        },
+        "value": 2,
+        "min": 0,
+        "max": 50,
+        "hint": {
+          "en": "How far below the highest price still to come still counts as a sell moment.",
+          "nl": "Hoever onder de hoogste prijs die nog komt nog als verkoopmoment telt.",
+          "de": "Wie weit unter dem höchsten noch kommenden Preis noch als Verkaufsmoment zählt."
+        }
+      },
+      {
+        "id": "price_capacity_kwh",
+        "type": "number",
+        "label": {
+          "en": "Usable battery capacity (kWh)",
+          "nl": "Bruikbare accucapaciteit (kWh)",
+          "de": "Nutzbare Batteriekapazität (kWh)"
+        },
+        "value": 31.2,
+        "min": 1,
+        "max": 200,
+        "hint": {
+          "en": "The energy across the full 0-100% span. Used to work out how many of the dearest hours the battery can still cover.",
+          "nl": "De energie over het volle bereik van 0 tot 100%. Hiermee wordt bepaald hoeveel van de duurste uren de accu nog kan dekken.",
+          "de": "Die Energie über den vollen Bereich von 0 bis 100 %. Damit wird berechnet, wie viele der teuersten Stunden die Batterie noch abdecken kann."
+        }
+      },
+      {
+        "id": "price_floor_soc",
+        "type": "number",
+        "label": {
+          "en": "Planning discharge floor (%)",
+          "nl": "Ontlaadgrens voor de planning (%)",
+          "de": "Entladegrenze für die Planung (%)"
+        },
+        "value": 30,
+        "min": 0,
+        "max": 100,
+        "hint": {
+          "en": "How deep the battery is allowed to go when it does deliver. Used only to work out how much energy there is to spend, so it must be the level you release it to — not the reserve it is sitting at right now.",
+          "nl": "Hoe diep de accu mag gaan wanneer hij wél levert. Wordt alleen gebruikt om uit te rekenen hoeveel energie er te besteden is, dus dit moet het niveau zijn waar je hem naartoe laat gaan — niet de reserve waar hij nu op staat.",
+          "de": "Wie tief die Batterie gehen darf, wenn sie liefert. Wird nur verwendet, um zu berechnen, wie viel Energie zur Verfügung steht, muss also das Niveau sein, bis zu dem du sie freigibst — nicht die Reserve, auf der sie gerade steht."
+        }
+      },
+      {
+        "id": "price_max_charge_target",
+        "type": "number",
+        "label": {
+          "en": "Highest charge target (%)",
+          "nl": "Hoogste laaddoel (%)",
+          "de": "Höchstes Ladeziel (%)"
+        },
+        "value": 95,
+        "min": 50,
+        "max": 100,
+        "hint": {
+          "en": "The plan aims a grid charge at what the coming expensive hours need, but never above this level. The last few percent charge slowly, and room at the top leaves the sun somewhere to go; on an expensive winter day 100% can pay off. Applies to the charge target tile, the \"charge needed\" condition and charging to the plan.",
+          "nl": "Het plan laadt uit het net tot wat de komende dure uren nodig hebben, maar nooit boven dit niveau. De laatste procenten laden langzaam en ruimte bovenin laat plek voor de zon; op een dure winterdag kan 100% lonen. Geldt voor de tegel Laaddoel, de voorwaarde \"laden nodig\" en laden tot het plan.",
+          "de": "Der Plan lädt aus dem Netz bis zu dem, was die kommenden teuren Stunden brauchen, aber nie über diese Stufe. Die letzten Prozent laden langsam, und Platz oben lässt der Sonne Raum; an einem teuren Wintertag können 100 % sich lohnen. Gilt für die Kachel Ladeziel, die Bedingung „Laden nötig\" und das Laden nach Plan."
+        }
+      },
+      {
+        "id": "price_load_kw",
+        "type": "number",
+        "label": {
+          "en": "Assumed house load (kW, 0 = measure)",
+          "nl": "Aangenomen huisverbruik (kW, 0 = meten)",
+          "de": "Angenommener Hausverbrauch (kW, 0 = messen)"
+        },
+        "value": 0,
+        "min": 0,
+        "max": 25,
+        "hint": {
+          "en": "How much the battery has to supply per hour during the dear hours. It decides how many of those hours it can still cover, and how far to charge in the dip. At 0 the app uses the house load measured over about the last hour - but that hour is then used to plan a whole evening: at three in the afternoon it is your fridge, not your hob. And if anything else shares the meter, such as home batteries your supplier trades, that reading swings wildly in both directions. Enter your real draw during the expensive hours instead, and revise it when the season changes.",
+          "nl": "Hoeveel de accu per uur moet leveren tijdens de dure uren. Daarmee wordt bepaald hoeveel van die uren hij nog kan dekken, en hoe ver hij in het dal moet laden. Op 0 gebruikt de app het gemiddelde belastingsvermogen van ongeveer het laatste uur - maar met dat uur wordt dan een hele avond gepland: om drie uur 's middags meet hij je koelkast, niet je kookplaat. Zit er bovendien iets anders op dezelfde meter, zoals thuisaccu's die je leverancier verhandelt, dan slaat die meting alle kanten op. Vul dan je werkelijke verbruik tijdens de dure uren in, en pas het aan als het seizoen verandert.",
+          "de": "Wie viel die Batterie in den teuren Stunden pro Stunde liefern muss. Das entscheidet, wie viele dieser Stunden sie noch abdecken kann und wie weit sie im Preistal laden soll. Bei 0 nimmt die App den gemittelten Hausverbrauch etwa der letzten Stunde - aber mit dieser Stunde wird dann ein ganzer Abend geplant: Um drei Uhr nachmittags ist es dein Kühlschrank, nicht dein Herd. Und hängt noch etwas anderes am Zähler, etwa Heimspeicher, mit denen dein Anbieter handelt, schwankt dieser Wert stark in beide Richtungen. Trage stattdessen deinen tatsächlichen Verbrauch in den teuren Stunden ein und passe ihn an, wenn die Jahreszeit wechselt."
+        }
+      },
+      {
+        "id": "price_sell_kw",
+        "type": "number",
+        "label": {
+          "en": "Selling power (kW, 0 = do not plan to sell)",
+          "nl": "Verkoopvermogen (kW, 0 = niet inplannen)",
+          "de": "Verkaufsleistung (kW, 0 = keinen Verkauf einplanen)"
+        },
+        "value": 5,
+        "min": 0,
+        "max": 16,
+        "hint": {
+          "en": "What the battery delivers while it sells: the discharge limit your selling Flow uses, times 16 kW (32% is about 5.1 kW). The charge target counts it for every quarter hour where exporting clears the floor, so on a day with an expensive evening the battery is filled for selling too, not just for the house. At 0 the target only covers the house, as before.",
+          "nl": "Wat de accu levert tijdens het verkopen: de ontlaadgrens die je verkoopflow gebruikt, maal 16 kW (32% is ongeveer 5,1 kW). Het laaddoel telt dit mee voor elk kwartier waarin terugleveren boven de drempel uitkomt, zodat de accu op een dag met een dure avond ook voor de verkoop wordt gevuld, niet alleen voor het huis. Op 0 dekt het doel alleen het huis, zoals voorheen.",
+          "de": "Was die Batterie beim Verkaufen liefert: die Entladegrenze, die dein Verkaufs-Flow verwendet, mal 16 kW (32 % sind etwa 5,1 kW). Das Ladeziel zählt das für jede Viertelstunde mit, in der sich Einspeisen lohnt, sodass die Batterie an einem Tag mit teurem Abend auch für den Verkauf gefüllt wird, nicht nur für das Haus. Bei 0 deckt das Ziel nur das Haus, wie zuvor."
+        }
+      },
+      {
+        "id": "price_charge_kw",
+        "type": "number",
+        "label": {
+          "en": "Charging power at a buy moment (kW)",
+          "nl": "Laadvermogen bij een koopmoment (kW)",
+          "de": "Ladeleistung im Kaufmoment (kW)"
+        },
+        "value": 6.4,
+        "min": 0.5,
+        "max": 16,
+        "hint": {
+          "en": "What the battery charges at when your buy-moment Flow starts it: the Force Charge limit that Flow uses, times 16 kW (40% is 6.4 kW). The plan counts 80% of it, because a Flow that guards the phases can turn a charge down while it runs, and works out how many quarters the missing charge needs before the next expensive stretch. The cheapest of those quarters become buy moments. While a charge is running, the limit the battery is actually set to counts instead.",
+          "nl": "Waarmee de accu laadt als je koopmoment-flow hem start: de Force Charge-limiet die die flow gebruikt, maal 16 kW (40% is 6,4 kW). Het plan rekent met 80% daarvan, omdat een flow die de fases bewaakt het laden onderweg kan terugschroeven, en bepaalt hoeveel kwartieren de ontbrekende lading nodig heeft vóór de volgende dure periode. De goedkoopste van die kwartieren worden koopmomenten. Tijdens het laden telt de limiet waar de accu op dat moment echt op staat.",
+          "de": "Womit die Batterie lädt, wenn dein Kaufmoment-Flow sie startet: die Force-Charge-Grenze, die dieser Flow verwendet, mal 16 kW (40 % sind 6,4 kW). Der Plan rechnet mit 80 % davon, weil ein Flow, der die Phasen überwacht, das Laden unterwegs drosseln kann, und bestimmt, wie viele Viertelstunden die fehlende Ladung vor der nächsten teuren Phase braucht. Die günstigsten dieser Viertelstunden werden Kaufmomente. Während des Ladens zählt die Grenze, auf der die Batterie gerade wirklich steht."
+        }
+      },
+      {
+        "id": "price_buy_tolerance",
+        "type": "number",
+        "label": {
+          "en": "Buy tolerance (ct/kWh)",
+          "nl": "Kooptolerantie (ct/kWh)",
+          "de": "Kauftoleranz (ct/kWh)"
+        },
+        "value": 3,
+        "min": 0,
+        "max": 50,
+        "hint": {
+          "en": "A quarter at most this much dearer than the dearest quarter the charge needs is a buy moment as well. On a flat night the battery then simply starts earlier, instead of waiting for the few cheapest quarters and running out of time. At 0 only the quarters the charge needs are buy moments.",
+          "nl": "Een kwartier dat hooguit zoveel duurder is dan het duurste kwartier dat de lading nodig heeft, is ook een koopmoment. Op een vlakke nacht begint de accu dan gewoon eerder, in plaats van te wachten op de paar goedkoopste kwartieren en tijd tekort te komen. Op 0 zijn alleen de kwartieren die de lading nodig heeft koopmomenten.",
+          "de": "Eine Viertelstunde, die höchstens so viel teurer ist als die teuerste Viertelstunde, die die Ladung braucht, ist ebenfalls ein Kaufmoment. In einer flachen Nacht beginnt die Batterie dann einfach früher, statt auf die wenigen günstigsten Viertelstunden zu warten und zu spät fertig zu werden. Bei 0 sind nur die Viertelstunden Kaufmomente, die die Ladung braucht."
+        }
+      },
+      {
+        "id": "price_weather_enabled",
+        "type": "checkbox",
+        "label": {
+          "en": "Use the weather forecast while tomorrow's prices are unknown",
+          "nl": "Weersverwachting gebruiken zolang de prijzen van morgen onbekend zijn",
+          "de": "Wettervorhersage nutzen, solange die Preise für morgen unbekannt sind"
+        },
+        "value": false,
+        "hint": {
+          "en": "Before tomorrow's prices are published (around 13:00), the app asks Open-Meteo (free, no account) for tomorrow's wind at 100 m and sunshine. A calm, grey day keeps prices high, so the charge target goes up by the percentage below - never past the highest charge target - and today's cheapest quarters are bought for it, if today's high pays for them. Once the real prices are in they always win. The forecast is asked for the middle of your price zone, not for your address.",
+          "nl": "Voordat de prijzen van morgen bekend zijn (rond 13:00) vraagt de app bij Open-Meteo (gratis, geen account) de wind op 100 m en de zonnestraling van morgen op. Een windstille, grijze dag houdt de prijzen hoog, dus gaat het laaddoel omhoog met het percentage hieronder - nooit boven het hoogste laaddoel - en worden de goedkoopste kwartieren van vandaag daarvoor gekocht, als de hoogste prijs van vandaag dat terugverdient. Zodra de echte prijzen er zijn, gaan die altijd voor. De verwachting wordt gevraagd voor het midden van je prijszone, niet voor je adres.",
+          "de": "Bevor die Preise für morgen veröffentlicht sind (gegen 13:00), fragt die App bei Open-Meteo (kostenlos, ohne Konto) den Wind in 100 m Höhe und die Sonneneinstrahlung für morgen ab. Ein windstiller, grauer Tag hält die Preise hoch, also steigt das Ladeziel um den Prozentsatz unten - nie über das höchste Ladeziel - und die günstigsten Viertelstunden von heute werden dafür gekauft, wenn der heutige Höchstpreis sie bezahlt. Sobald die echten Preise da sind, gehen diese immer vor. Die Vorhersage wird für die Mitte deiner Preiszone abgefragt, nicht für deine Adresse."
+        }
+      },
+      {
+        "id": "price_weather_wind",
+        "type": "number",
+        "label": {
+          "en": "Little wind below (m/s at 100 m, day average)",
+          "nl": "Weinig wind onder (m/s op 100 m, daggemiddelde)",
+          "de": "Wenig Wind unter (m/s in 100 m, Tagesmittel)"
+        },
+        "value": 5,
+        "min": 0,
+        "max": 30,
+        "hint": {
+          "en": "Wind at 100 m averages around 7-9 m/s in the Netherlands; below 5 m/s the wind farms deliver little.",
+          "nl": "De wind op 100 m is in Nederland gemiddeld zo'n 7-9 m/s; onder de 5 m/s leveren de windparken weinig.",
+          "de": "Der Wind in 100 m Höhe liegt in den Niederlanden im Mittel bei etwa 7-9 m/s; unter 5 m/s liefern die Windparks wenig."
+        }
+      },
+      {
+        "id": "price_weather_sun",
+        "type": "number",
+        "label": {
+          "en": "Little sun below (kWh/m² per day)",
+          "nl": "Weinig zon onder (kWh/m² per dag)",
+          "de": "Wenig Sonne unter (kWh/m² pro Tag)"
+        },
+        "value": 1.5,
+        "min": 0,
+        "max": 10,
+        "hint": {
+          "en": "Sunshine on a flat square metre over the whole day. A grey winter day is below 1, a sunny one in spring 4-5, a clear summer day 7-8.",
+          "nl": "Zonnestraling op een vlakke vierkante meter over de hele dag. Een grijze winterdag zit onder de 1, een zonnige lentedag op 4-5, een heldere zomerdag op 7-8.",
+          "de": "Sonneneinstrahlung auf einen flachen Quadratmeter über den ganzen Tag. Ein grauer Wintertag liegt unter 1, ein sonniger Frühlingstag bei 4-5, ein klarer Sommertag bei 7-8."
+        }
+      },
+      {
+        "id": "price_weather_boost",
+        "type": "number",
+        "label": {
+          "en": "Raise the charge target on such a day by (%)",
+          "nl": "Laaddoel verhogen op zo'n dag met (%)",
+          "de": "Ladeziel an so einem Tag erhöhen um (%)"
+        },
+        "value": 20,
+        "min": 0,
+        "max": 50,
+        "hint": {
+          "en": "Percentage points on top of what today's prices ask for, capped by the highest charge target. Only while tomorrow's prices are unknown, and only with buy moments to go with it.",
+          "nl": "Procentpunten bovenop wat de prijzen van vandaag vragen, begrensd door het hoogste laaddoel. Alleen zolang de prijzen van morgen onbekend zijn, en alleen met koopmomenten erbij.",
+          "de": "Prozentpunkte zusätzlich zu dem, was die heutigen Preise verlangen, begrenzt durch das höchste Ladeziel. Nur solange die Preise für morgen unbekannt sind, und nur mit Kaufmomenten dazu."
+        }
+      },
+      {
+        "id": "price_feed_in_penalty",
+        "type": "number",
+        "label": {
+          "en": "Until 2027 (net metering): export earns less than self-use (ct/kWh)",
+          "nl": "Tot 2027 (salderen): terugleveren levert minder op dan zelf gebruiken (ct/kWh)",
+          "de": "Bis 2027 (Saldierung): Einspeisen bringt weniger als Eigenverbrauch (ct/kWh)"
+        },
+        "value": 5.3,
+        "min": 0,
+        "max": 60,
+        "hint": {
+          "en": "Only for the Netherlands, and only for quarters before 1 January 2027, when net metering ended. From then on the plan ignores this value by itself and uses the two settings below. It was the supply fee per imported kWh plus the feed-in fee per exported kWh.",
+          "nl": "Alleen voor Nederland, en alleen voor kwartieren vóór 1 januari 2027, de dag waarop salderen stopt. Vanaf dan slaat het plan deze waarde vanzelf over en gebruikt het de twee instellingen hieronder. Het was de inkoopvergoeding per ingekochte kWh plus de terugleverkosten per teruggeleverde kWh.",
+          "de": "Nur für die Niederlande, und nur für Viertelstunden vor dem 1. Januar 2027, dem Ende der Saldierung. Ab dann übergeht der Plan diesen Wert von selbst und nutzt die beiden Einstellungen darunter. Es war das Bezugsentgelt pro bezogener kWh plus das Einspeiseentgelt pro eingespeister kWh."
+        }
+      },
+      {
+        "id": "price_export_fee",
+        "type": "number",
+        "label": {
+          "en": "Kept off the feed-in price (ct/kWh, negative = bonus)",
+          "nl": "Ingehouden bij terugleveren (ct/kWh, negatief = bonus)",
+          "de": "Einbehalten beim Einspeisen (ct/kWh, negativ = Bonus)"
+        },
+        "value": 0,
+        "min": -20,
+        "max": 60,
+        "hint": {
+          "en": "Without net metering (outside the Netherlands, and in the Netherlands from 1 January 2027) an exported kWh earns the market price of its quarter, without energy tax. Leave 0 when your supplier pays exactly that. Enter the feed-in costs per kWh when it keeps something off, for example 1.8. Enter a negative number when it pays extra, for example -2 for the market price plus 2 ct. It is on the rate sheet of your contract. Selling and the value of solar charge are judged against this.",
+          "nl": "Zonder salderen (buiten Nederland, en in Nederland vanaf 1 januari 2027) levert een teruggeleverde kWh de marktprijs van het kwartier op, zonder energiebelasting. Laat 0 staan als je leverancier precies dat betaalt. Houdt hij er iets van in, vul dan de terugleverkosten per kWh in, bijvoorbeeld 1,8. Betaalt hij juist extra, vul dan een negatief getal in, bijvoorbeeld -2 voor marktprijs plus 2 ct. Het staat op het tarievenblad van je contract. Verkopen en de waarde van zonnelading worden hiertegen afgewogen.",
+          "de": "Ohne Saldierung (außerhalb der Niederlande und in den Niederlanden ab 1. Januar 2027) bringt eine eingespeiste kWh den Marktpreis ihrer Viertelstunde, ohne Stromsteuer. Lass 0 stehen, wenn dein Lieferant genau das zahlt. Behält er etwas ein, trage die Einspeisekosten pro kWh ein, zum Beispiel 1,8. Zahlt er extra, trage eine negative Zahl ein, zum Beispiel -2 für Marktpreis plus 2 ct. Es steht im Preisblatt deines Vertrags. Verkauf und der Wert von Solarladung werden daran gemessen."
+        }
+      },
+      {
+        "id": "price_export_vat",
+        "type": "number",
+        "label": {
+          "en": "VAT paid on top of the export price (%)",
+          "nl": "Btw bovenop de terugleververgoeding (%)",
+          "de": "MwSt. auf die Einspeisevergütung (%)"
+        },
+        "value": 0,
+        "min": 0,
+        "max": 30,
+        "hint": {
+          "en": "Only used without net metering (outside the Netherlands, and in the Netherlands from 1 January 2027). Leave 0 when your supplier pays the bare market price per exported kWh. If your contract pays that price including VAT, enter the rate (21 in the Netherlands): an exported kWh is then worth that much more, and selling pays sooner.",
+          "nl": "Alleen gebruikt zonder salderen (buiten Nederland, en in Nederland vanaf 1 januari 2027). Laat 0 staan als je leverancier de kale marktprijs per teruggeleverde kWh betaalt. Betaalt je contract die prijs inclusief btw, vul dan het tarief in (21 in Nederland): een teruggeleverde kWh is dan zoveel meer waard en verkopen loont eerder.",
+          "de": "Nur ohne Saldierung verwendet (außerhalb der Niederlande und in den Niederlanden ab 1. Januar 2027). Lass 0 stehen, wenn dein Lieferant den reinen Marktpreis pro eingespeister kWh zahlt. Zahlt dein Vertrag diesen Preis inklusive MwSt., trage den Satz ein: eine eingespeiste kWh ist dann so viel mehr wert, und Verkaufen lohnt sich früher."
+        }
+      }
+    ]
+  },
+  {
+    "type": "group",
+    "label": {
+      "en": "System info",
+      "nl": "Systeeminfo",
+      "de": "Systeminfo"
+    },
+    "children": [
+      {
+        "id": "gateway_model",
+        "type": "label",
+        "label": {
+          "en": "Model",
+          "nl": "Model",
+          "de": "Modell"
+        },
+        "value": "-"
+      },
+      {
+        "id": "dtu_serial",
+        "type": "label",
+        "label": {
+          "en": "Serial number",
+          "nl": "Serienummer",
+          "de": "Seriennummer"
+        },
+        "value": "-"
+      },
+      {
+        "id": "firmware_version",
+        "type": "label",
+        "label": {
+          "en": "Firmware version",
+          "nl": "Firmwareversie",
+          "de": "Firmware-Version"
+        },
+        "value": "-"
+      },
+      {
+        "id": "hardware_version",
+        "type": "label",
+        "label": {
+          "en": "Hardware version",
+          "nl": "Hardwareversie",
+          "de": "Hardware-Version"
+        },
+        "value": "-"
+      },
+      {
+        "id": "system_devices",
+        "type": "textarea",
+        "label": {
+          "en": "Connected devices",
+          "nl": "Gekoppelde apparaten",
+          "de": "Verbundene Geräte"
+        },
+        "value": "-"
+      }
+    ]
+  }
+]

@@ -1,0 +1,13 @@
+{
+  "type": "string",
+  "title": {
+    "en": "Mode & power",
+    "nl": "Modus & vermogen",
+    "de": "Modus & Leistung"
+  },
+  "insights": false,
+  "getable": true,
+  "setable": false,
+  "uiComponent": "sensor",
+  "icon": "/assets/battery.svg"
+}

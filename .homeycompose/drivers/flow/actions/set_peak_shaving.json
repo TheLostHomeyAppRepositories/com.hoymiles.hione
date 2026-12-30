@@ -1,0 +1,55 @@
+{
+  "title": {
+    "en": "Set Peak Shaving parameters",
+    "nl": "Stel Pieksturing-parameters in",
+    "de": "Parameter für Lastspitzenkappung einstellen"
+  },
+  "titleFormatted": {
+    "en": "Set Peak Shaving: reserve [[reserve_soc]]%, max [[max_soc]]%, grid limit [[meter_power]]W",
+    "nl": "Stel Pieksturing in: reserve [[reserve_soc]]%, max [[max_soc]]%, netgrens [[meter_power]]W",
+    "de": "Lastspitzenkappung einstellen: Reserve [[reserve_soc]] %, max. [[max_soc]] %, Netzgrenze [[meter_power]] W"
+  },
+  "hint": {
+    "en": "Relevant for: Peak Shaving (mode 7). Configures and activates Peak Shaving mode. Cloud connection required.",
+    "nl": "Relevant voor: Pieksturing (modus 7). Configureert en activeert de Pieksturing-modus. Cloudverbinding vereist.",
+    "de": "Relevant für: Lastspitzenkappung (Modus 7). Konfiguriert und aktiviert die Lastspitzenkappung. Cloud-Verbindung erforderlich."
+  },
+  "args": [
+    {
+      "name": "reserve_soc",
+      "type": "number",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "title": {
+        "en": "Reserve SOC (%)",
+        "nl": "Reserve laadniveau (%)",
+        "de": "Reserve-SOC (%)"
+      }
+    },
+    {
+      "name": "max_soc",
+      "type": "number",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "title": {
+        "en": "Max SOC (%)",
+        "nl": "Max laadniveau (%)",
+        "de": "Max. SOC (%)"
+      }
+    },
+    {
+      "name": "meter_power",
+      "type": "number",
+      "min": 0,
+      "max": 50000,
+      "step": 100,
+      "title": {
+        "en": "Grid power limit (W)",
+        "nl": "Netvermogensgrens (W)",
+        "de": "Netzleistungsgrenze (W)"
+      }
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "title": {
+    "en": "One of the cheapest quarters until a time begins",
+    "nl": "Een van de goedkoopste kwartieren tot een tijd begint",
+    "de": "Eine der günstigsten Viertelstunden bis zu einer Uhrzeit beginnt"
+  },
+  "titleFormatted": {
+    "en": "One of the [[count]] cheapest quarters until [[time]] begins",
+    "nl": "Een van de [[count]] goedkoopste kwartieren tot [[time]] begint",
+    "de": "Eine der [[count]] günstigsten Viertelstunden bis [[time]] beginnt"
+  },
+  "hint": {
+    "en": "Fires in the first minute of such a quarter, so a Flow does not have to ask every minute. Ranked exactly like the condition \"one of the cheapest quarters until\"; pair it with that condition, inverted, to stop again when a quarter is not one of them.",
+    "nl": "Gaat af in de eerste minuut van zo'n kwartier, zodat een Flow niet elke minuut hoeft te vragen. Precies zo gerangschikt als de conditie \"hoort bij de goedkoopste kwartieren tot\"; gebruik die conditie omgekeerd om weer te stoppen als een kwartier er niet bij hoort.",
+    "de": "Wird in der ersten Minute einer solchen Viertelstunde ausgelöst, damit ein Flow nicht jede Minute fragen muss. Genau so geordnet wie die Bedingung \"gehört zu den günstigsten Viertelstunden bis\"; nutze diese Bedingung umgekehrt, um wieder anzuhalten, wenn eine Viertelstunde nicht dazugehört."
+  },
+  "tokens": [
+    {
+      "name": "price",
+      "type": "number",
+      "title": {
+        "en": "Price now (ct/kWh)",
+        "nl": "Prijs nu (ct/kWh)",
+        "de": "Preis jetzt (ct/kWh)"
+      },
+      "example": 21.4
+    }
+  ],
+  "args": [
+    {
+      "name": "count",
+      "type": "number",
+      "min": 1,
+      "max": 96,
+      "step": 1,
+      "placeholder": {
+        "en": "12",
+        "nl": "12",
+        "de": "12"
+      },
+      "title": {
+        "en": "Number of quarters",
+        "nl": "Aantal kwartieren",
+        "de": "Anzahl Viertelstunden"
+      }
+    },
+    {
+      "name": "time",
+      "type": "time",
+      "title": {
+        "en": "Until",
+        "nl": "Tot",
+        "de": "Bis"
+      }
+    }
+  ]
+}

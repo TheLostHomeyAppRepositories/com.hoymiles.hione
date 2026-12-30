@@ -1,0 +1,44 @@
+{
+  "title": {
+    "en": "The battery was held at its current charge",
+    "nl": "De accu is vastgezet op het huidige niveau",
+    "de": "Die Batterie wurde auf dem aktuellen Ladestand gehalten"
+  },
+  "hint": {
+    "en": "Fires when the action \"Hold the battery at its current charge\" actually moved the Self-Consumption reserve. A hold that finds the reserve already holding writes nothing and does not fire this, so a notification hung on this card only arrives when something changed.",
+    "nl": "Gaat af als de actie \"Houd de accu vast op het huidige niveau\" de reserve voor Zelfconsumptie echt heeft verzet. Vindt het vasthouden de reserve al goed staan, dan schrijft het niets en gaat deze kaart niet af. Een melding aan deze kaart komt dus alleen als er iets veranderd is.",
+    "de": "Wird ausgelöst, wenn die Aktion \"Batterie auf dem aktuellen Ladestand halten\" die Eigenverbrauchs-Reserve tatsächlich verstellt hat. Findet das Halten die Reserve bereits passend vor, schreibt es nichts und löst diese Karte nicht aus. Eine Benachrichtigung an dieser Karte kommt also nur, wenn sich etwas geändert hat."
+  },
+  "tokens": [
+    {
+      "name": "reserve",
+      "type": "number",
+      "title": {
+        "en": "New reserve (%)",
+        "nl": "Nieuwe reserve (%)",
+        "de": "Neue Reserve (%)"
+      },
+      "example": 32
+    },
+    {
+      "name": "previous",
+      "type": "number",
+      "title": {
+        "en": "Previous reserve (%)",
+        "nl": "Vorige reserve (%)",
+        "de": "Vorherige Reserve (%)"
+      },
+      "example": 30
+    },
+    {
+      "name": "soc",
+      "type": "number",
+      "title": {
+        "en": "Charge (%)",
+        "nl": "Laadniveau (%)",
+        "de": "Ladestand (%)"
+      },
+      "example": 32
+    }
+  ]
+}

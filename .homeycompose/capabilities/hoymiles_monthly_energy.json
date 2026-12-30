@@ -1,0 +1,15 @@
+{
+  "type": "number",
+  "title": {
+    "en": "Monthly Energy",
+    "nl": "Maandelijkse energie",
+    "de": "Energie diesen Monat"
+  },
+  "units": "kWh",
+  "insights": true,
+  "decimals": 2,
+  "getable": true,
+  "setable": false,
+  "uiComponent": "sensor",
+  "icon": "/assets/pv.svg"
+}

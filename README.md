@@ -112,7 +112,7 @@ charge on board  pays  when  price now ≥ cost of the charge / efficiency + wea
 
 Without a tracked cost (a fresh install) the cheapest quarter of the last 24 hours stands in; the tile *cost of charge on board* shows the figure in use. While the other battery on the meter is reported as discharging, a charge is booked as bought from the grid, because its export hides this battery's import. Tomorrow's chart starts with the charge the plan expects to have at midnight — tonight's buy moments included, at their price — spends it on tomorrow's dearest quarters and shows both floors as labelled lines.
 
-One charge is spent once: the dearest uses come first, whether that is the house in a dear quarter or a sale to the grid, until the charge is gone. An exported kWh is worth the all-in price minus the fees while the Netherlands nets (until 1 January 2027), and the bare market price minus the export fee everywhere else and in the Netherlands from 2027 (plus VAT, if your contract pays the export price including VAT: set *VAT paid on top of the export price*); the plan switches per quarter.
+One charge is spent once: the dearest uses come first, whether that is the house in a dear quarter or a sale to the grid, until the charge is gone. An exported kWh is worth the all-in price minus the fees while the Netherlands nets (until 1 January 2027), and the bare market price minus the export fee everywhere else and in the Netherlands from 2027 (plus VAT, if your contract pays the export price including VAT: set *VAT paid on top of the export price*). Enter a supplier bonus on the market price as a negative fee, for example -2 for 2 ct extra. The plan switches per quarter, so nothing has to be changed on the day itself.
 
 The thresholds move with the day: on a day where every quarter is expensive the battery still buys at the bottom, and on a flat day it does nothing. Tomorrow's prices count once they are published (around 13:00).
 
@@ -194,9 +194,12 @@ Issues and pull requests are welcome on [GitHub](https://github.com/ItsRaYnor/ho
 Where things live:
 
 - `drivers/hione/device.js` — the device: polling, capabilities and the Flow actions. Larger concerns sit beside it in `drivers/hione/parts/` (price plan, state of charge, the DTS stick, capability migration); their methods are copied onto the device's prototype, so it is still one class at runtime.
-- `lib/` — protocol and data sources: Modbus, the cloud API, Frank Energie and Energy-Charts prices, the network scan.
+- `lib/` — protocol and data sources: Modbus, the cloud API, the network scan, and `FrankPrices.js`, the front door to the price plan.
+- `lib/prices/` — the price plan itself, one concern per file: fetching and storing (`PriceSource`), the market clock (`PriceClock`), what a quarter is good for (`SlotJudge`), the plan (`PricePlanner`), the charts (`PriceCurve`) and the cheapest quarters (`QuarterRanking`). Everything but the fetching is plain arithmetic.
+- `.homeycompose/` and `drivers/hione/*.compose.json` — the source of `app.json`: one file per capability and per Flow card, and the driver's settings. `app.json` is generated; never edit it by hand. Run `npx homey app build` after a change and commit both.
+- `settings/i18n.js` — the texts of the settings page in English, Dutch and German.
 - `widgets/price_plan/` — the dashboard widget.
-- `test/` — unit tests, run with `npm test` (Node's built-in test runner, no dependencies). GitHub Actions runs them and `homey app validate` on every push.
+- `test/` — unit tests, run with `npm test` (Node's built-in test runner). `npm run lint` checks the code with ESLint. GitHub Actions runs both, and `homey app validate`, on every push.
 
 ---
 

@@ -1,0 +1,32 @@
+{
+  "title": {
+    "en": "Set max power",
+    "nl": "Stel max vermogen in",
+    "de": "Max. Leistung einstellen"
+  },
+  "titleFormatted": {
+    "en": "Set max charge/discharge power to [[power]]%",
+    "nl": "Stel max laad/ontlaadvermogen in op [[power]]%",
+    "de": "Max. Lade-/Entladeleistung auf [[power]] % stellen"
+  },
+  "hint": {
+    "en": "Replaced by \"Start charging to a level\", \"Start selling down to a level\" and the local power limits, which work without the cloud. Existing Flows keep working.",
+    "nl": "Vervangen door \"Start laden tot een niveau\", \"Start verkopen tot een niveau\" en de lokale vermogensbegrenzingen, die zonder cloud werken. Bestaande flows blijven werken.",
+    "de": "Ersetzt durch \"Laden bis zu einem Stand starten\", \"Verkaufen bis zu einem Stand starten\" und die lokalen Leistungsgrenzen, die ohne Cloud funktionieren. Bestehende Flows funktionieren weiter."
+  },
+  "deprecated": true,
+  "args": [
+    {
+      "name": "power",
+      "type": "number",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "title": {
+        "en": "Max power (%)",
+        "nl": "Max vermogen (%)",
+        "de": "Max. Leistung (%)"
+      }
+    }
+  ]
+}

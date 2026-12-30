@@ -1,0 +1,15 @@
+{
+  "type": "number",
+  "title": {
+    "en": "Lowest today",
+    "nl": "Laagste vandaag",
+    "de": "Niedrigster heute"
+  },
+  "units": "ct/kWh",
+  "insights": true,
+  "decimals": 1,
+  "getable": true,
+  "setable": false,
+  "uiComponent": "sensor",
+  "icon": "/assets/price-low.svg"
+}

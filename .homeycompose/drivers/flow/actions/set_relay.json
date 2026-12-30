@@ -1,0 +1,46 @@
+{
+  "title": {
+    "en": "Switch dry contact",
+    "nl": "Schakel droogcontact",
+    "de": "Potentialfreien Kontakt schalten"
+  },
+  "titleFormatted": {
+    "en": "Switch dry contact [[state]]",
+    "nl": "Schakel droogcontact [[state]]",
+    "de": "Potentialfreien Kontakt [[state]] schalten"
+  },
+  "hint": {
+    "en": "Enables or disables the relay / dry contact output (cloud connection and compatible hardware required).",
+    "nl": "Schakelt de relais-/droogcontactuitgang in of uit (cloudverbinding en geschikte hardware vereist).",
+    "de": "Schaltet das Relais / den potentialfreien Kontakt ein oder aus (Cloud-Verbindung und passende Hardware erforderlich)."
+  },
+  "args": [
+    {
+      "name": "state",
+      "type": "dropdown",
+      "title": {
+        "en": "State",
+        "nl": "Stand",
+        "de": "Zustand"
+      },
+      "values": [
+        {
+          "id": "on",
+          "label": {
+            "en": "On",
+            "nl": "Aan",
+            "de": "Ein"
+          }
+        },
+        {
+          "id": "off",
+          "label": {
+            "en": "Off",
+            "nl": "Uit",
+            "de": "Aus"
+          }
+        }
+      ]
+    }
+  ]
+}

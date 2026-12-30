@@ -1,0 +1,23 @@
+{
+  "type": "boolean",
+  "title": {
+    "en": "Buy moment",
+    "nl": "Koopmoment",
+    "de": "Kaufmoment"
+  },
+  "insights": true,
+  "insightsTitleTrue": {
+    "en": "Buy moment started",
+    "nl": "Koopmoment begonnen",
+    "de": "Kaufmoment begonnen"
+  },
+  "insightsTitleFalse": {
+    "en": "Buy moment ended",
+    "nl": "Koopmoment afgelopen",
+    "de": "Kaufmoment beendet"
+  },
+  "getable": true,
+  "setable": false,
+  "uiComponent": null,
+  "icon": "/assets/price-low.svg"
+}

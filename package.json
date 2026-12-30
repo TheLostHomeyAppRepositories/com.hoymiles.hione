@@ -4,7 +4,8 @@
   "description": "Unofficial Homey app for Hoymiles HiOne battery system",
   "main": "app.js",
   "scripts": {
-    "test": "node --test"
+    "test": "node --test",
+    "lint": "eslint ."
   },
   "engines": {
     "node": ">=18"
@@ -20,5 +21,10 @@
   "license": "MIT",
   "dependencies": {
     "hash-wasm": "^4.13.0"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.17.0",
+    "globals": "^17.15.1"
   }
 }

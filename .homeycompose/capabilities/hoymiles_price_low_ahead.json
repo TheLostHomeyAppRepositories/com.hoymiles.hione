@@ -1,0 +1,20 @@
+{
+  "type": "number",
+  "title": {
+    "en": "Lowest price ahead",
+    "nl": "Laagste prijs vooruit",
+    "de": "Niedrigster Preis voraus"
+  },
+  "desc": {
+    "en": "The lowest known all-in price from the running quarter on, today or tomorrow.",
+    "nl": "De laagste bekende all-in prijs vanaf het lopende kwartier, vandaag of morgen.",
+    "de": "Der niedrigste bekannte Gesamtpreis ab der laufenden Viertelstunde, heute oder morgen."
+  },
+  "units": "ct/kWh",
+  "insights": true,
+  "decimals": 1,
+  "getable": true,
+  "setable": false,
+  "uiComponent": "sensor",
+  "icon": "/assets/price-low.svg"
+}

@@ -1,0 +1,23 @@
+{
+  "title": {
+    "en": "Battery mode changed",
+    "nl": "Batterijmodus is veranderd",
+    "de": "Batteriemodus hat sich geändert"
+  },
+  "tokens": [
+    {
+      "name": "mode",
+      "type": "string",
+      "title": {
+        "en": "Mode",
+        "nl": "Modus",
+        "de": "Modus"
+      },
+      "example": {
+        "en": "Self-Consumption",
+        "nl": "Eigen verbruik",
+        "de": "Eigenverbrauch"
+      }
+    }
+  ]
+}

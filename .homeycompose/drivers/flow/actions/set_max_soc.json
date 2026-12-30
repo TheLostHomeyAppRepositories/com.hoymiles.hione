@@ -1,0 +1,32 @@
+{
+  "title": {
+    "en": "Set max SOC",
+    "nl": "Stel max laadniveau in",
+    "de": "Max. SOC einstellen"
+  },
+  "titleFormatted": {
+    "en": "Set max SOC to [[soc]]%",
+    "nl": "Stel max laadniveau in op [[soc]]%",
+    "de": "Max. SOC auf [[soc]] % stellen"
+  },
+  "hint": {
+    "en": "Replaced by \"Set Peak Shaving parameters\". Existing Flows keep working.",
+    "nl": "Vervangen door \"Stel Pieksturing-parameters in\". Bestaande flows blijven werken.",
+    "de": "Ersetzt durch \"Parameter für Lastspitzenkappung einstellen\". Bestehende Flows funktionieren weiter."
+  },
+  "deprecated": true,
+  "args": [
+    {
+      "name": "soc",
+      "type": "number",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "title": {
+        "en": "Max SOC (%)",
+        "nl": "Max laadniveau (%)",
+        "de": "Max. SOC (%)"
+      }
+    }
+  ]
+}

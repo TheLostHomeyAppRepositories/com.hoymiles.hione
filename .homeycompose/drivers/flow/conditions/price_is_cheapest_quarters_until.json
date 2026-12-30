@@ -1,0 +1,45 @@
+{
+  "title": {
+    "en": "This quarter !{{is|is not}} one of the cheapest quarters until a time",
+    "nl": "Dit kwartier !{{hoort|hoort niet}} bij de goedkoopste kwartieren tot een tijd",
+    "de": "Diese Viertelstunde !{{gehört|gehört nicht}} zu den günstigsten bis zu einer Uhrzeit"
+  },
+  "titleFormatted": {
+    "en": "This quarter !{{is|is not}} one of the [[count]] cheapest quarters until [[time]]",
+    "nl": "Dit kwartier !{{hoort|hoort niet}} bij de [[count]] goedkoopste kwartieren tot [[time]]",
+    "de": "Diese Viertelstunde !{{gehört|gehört nicht}} zu den [[count]] günstigsten Viertelstunden bis [[time]]"
+  },
+  "hint": {
+    "en": "Ranks every quarter from now (the running one included) until the chosen time by all-in purchase price, across midnight: a time earlier than now is tomorrow. Of two quarters at the same price the earlier one wins. Quarters without a price yet (tomorrow, before about 13:00) are left out, so with fewer known quarters than the count every known one is a yes. The choice is fixed until new prices come in or the card changes, so it never flips back and forth.",
+    "nl": "Rangschikt alle kwartieren van nu (het lopende telt mee) tot de gekozen tijd op all-in inkoopprijs, ook over middernacht: ligt de tijd eerder dan nu, dan is het morgen. Bij gelijke prijs gaat het eerdere kwartier voor. Kwartieren zonder prijs (morgen, vóór ongeveer 13:00) tellen niet mee; zijn er minder bekende kwartieren dan het aantal, dan is elk bekend kwartier waar. De keuze ligt vast tot er nieuwe prijzen komen of de kaart verandert, dus hij springt niet heen en weer.",
+    "de": "Ordnet alle Viertelstunden ab jetzt (die laufende zählt mit) bis zur gewählten Uhrzeit nach dem Gesamt-Einkaufspreis, auch über Mitternacht: Liegt die Uhrzeit vor jetzt, ist es morgen. Bei gleichem Preis gewinnt die frühere Viertelstunde. Viertelstunden ohne Preis (morgen, vor etwa 13:00) zählen nicht; gibt es weniger bekannte Viertelstunden als die Anzahl, ist jede bekannte wahr. Die Auswahl steht fest, bis neue Preise kommen oder die Karte sich ändert, sie springt also nicht hin und her."
+  },
+  "args": [
+    {
+      "name": "count",
+      "type": "number",
+      "min": 1,
+      "max": 96,
+      "step": 1,
+      "placeholder": {
+        "en": "12",
+        "nl": "12",
+        "de": "12"
+      },
+      "title": {
+        "en": "Number of quarters",
+        "nl": "Aantal kwartieren",
+        "de": "Anzahl Viertelstunden"
+      }
+    },
+    {
+      "name": "time",
+      "type": "time",
+      "title": {
+        "en": "Until",
+        "nl": "Tot",
+        "de": "Bis"
+      }
+    }
+  ]
+}

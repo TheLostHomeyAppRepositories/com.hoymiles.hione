@@ -82,3 +82,32 @@ test('a state of charge cannot jump further than the battery can move', () => {
   // Fields that genuinely swing hard declare no limit and are never held back.
   assert.equal(fresh._plausibleChange('power', 8000, {}), true);
 });
+
+/** The same class with its registers in memory, recording every write. */
+function inMemory(registers) {
+  const stick = new HoymilesModbus({ host: '127.0.0.1', port: 502, unitId: 1, log() {}, error() {} });
+  stick.writes = [];
+  stick._gap = async () => {};
+  stick.readRegisters = async (addr) => [registers[addr]];
+  stick.writeRegisters = async (addr, [value]) => {
+    stick.writes.push([addr, value]);
+    registers[addr] = value;
+  };
+  return stick;
+}
+
+test('a reserve that is already set is read, not written again', async () => {
+  const stick = inMemory({ 0x10CD: 30, 0x10CA: 0 });
+  await stick.setReserveSoc(30, 1);
+  assert.deepEqual(stick.writes, []);
+  await stick.setReserveSoc(35, 1);
+  await stick.setReserveSoc(35, 1);
+  assert.deepEqual(stick.writes, [[0x10CD, 35]]);
+});
+
+test('a setting that cannot be read is not written', async () => {
+  const stick = inMemory({});
+  stick.readRegisters = async () => { throw new Error('timeout'); };
+  await assert.rejects(stick.setReserveSoc(30, 1), /timeout/);
+  assert.deepEqual(stick.writes, []);
+});

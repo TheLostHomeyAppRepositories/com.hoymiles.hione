@@ -1,0 +1,12 @@
+{
+  "type": "string",
+  "title": {
+    "en": "Price plan",
+    "nl": "Prijsplan",
+    "de": "Preisplan"
+  },
+  "getable": true,
+  "setable": false,
+  "uiComponent": "sensor",
+  "icon": "/assets/price-plan.svg"
+}

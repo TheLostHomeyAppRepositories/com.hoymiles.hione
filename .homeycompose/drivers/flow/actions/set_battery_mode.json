@@ -1,0 +1,102 @@
+{
+  "title": {
+    "en": "Set battery mode",
+    "nl": "Stel batterijmodus in",
+    "de": "Batteriemodus einstellen"
+  },
+  "titleFormatted": {
+    "en": "Set battery mode to [[mode]]",
+    "nl": "Stel batterijmodus in op [[mode]]",
+    "de": "Batteriemodus auf [[mode]] stellen"
+  },
+  "hint": {
+    "en": "Battery working mode. Self-Consumption: solar first, then battery, then grid. Economy: time-of-use schedule to avoid peak tariffs. Backup: only discharge during a grid outage. Off-Grid: no grid connection. Force Charge: forcibly charge to the set SoC — set Max Power to 0% to stop charging entirely, so the battery won't absorb power other sources feed back to the grid (e.g. other batteries discharging on high dynamic tariffs). Force Discharge: forcibly discharge to the set SoC. Peak Shaving: cap grid import at a set power. Time of Use: scheduled charge/discharge windows. AI Mode: cloud-managed optimization using prices, forecasts and consumption. Cloud connection required.",
+    "nl": "Batterij-werkmodus. Eigen verbruik: eerst zon, dan batterij, dan net. Economie: tijdschema om piektarieven te vermijden. Noodstroom: ontlaadt alleen bij stroomuitval. Off-Grid: geen netaansluiting. Force Charge: laadt geforceerd tot de ingestelde SoC — zet Max vermogen op 0% om laden volledig te stoppen, zodat de Hoymiles geen stroom opneemt die andere bronnen terugleveren (bv. andere batterijen die ontladen bij hoge dynamische tarieven). Force Discharge: ontlaadt geforceerd tot de ingestelde SoC. Peak Shaving: begrenst netafname op een ingesteld vermogen. Time of Use: geplande laad-/ontlaadvensters. AI-modus: cloudgestuurde optimalisatie op basis van prijzen, prognoses en verbruik. Cloudverbinding vereist.",
+    "de": "Betriebsmodus der Batterie. Eigenverbrauch: erst Solar, dann Batterie, dann Netz. Sparmodus: Zeitplan nach Tarifzeiten, um Spitzentarife zu vermeiden. Backup: entlädt nur bei Netzausfall. Inselbetrieb: keine Netzverbindung. Zwangsladung: lädt zwangsweise bis zum eingestellten SOC — stelle die max. Leistung auf 0 %, um das Laden ganz zu stoppen, damit die Batterie keinen Strom aufnimmt, den andere Quellen ins Netz einspeisen (z. B. andere Batterien, die bei hohen dynamischen Tarifen entladen). Zwangsentladung: entlädt zwangsweise bis zum eingestellten SOC. Lastspitzenkappung: begrenzt den Netzbezug auf eine eingestellte Leistung. Zeitsteuerung: geplante Lade- und Entladefenster. KI-Modus: Optimierung durch die Cloud anhand von Preisen, Prognosen und Verbrauch. Cloud-Verbindung erforderlich."
+  },
+  "args": [
+    {
+      "name": "mode",
+      "type": "dropdown",
+      "title": {
+        "en": "Mode",
+        "nl": "Modus",
+        "de": "Modus"
+      },
+      "values": [
+        {
+          "id": "1",
+          "label": {
+            "en": "Self-Consumption",
+            "nl": "Eigen verbruik",
+            "de": "Eigenverbrauch"
+          }
+        },
+        {
+          "id": "2",
+          "label": {
+            "en": "Economy",
+            "nl": "Economie",
+            "de": "Sparmodus"
+          }
+        },
+        {
+          "id": "3",
+          "label": {
+            "en": "Backup",
+            "nl": "Noodstroom",
+            "de": "Backup"
+          }
+        },
+        {
+          "id": "4",
+          "label": {
+            "en": "Off-Grid",
+            "nl": "Off-Grid",
+            "de": "Inselbetrieb"
+          }
+        },
+        {
+          "id": "5",
+          "label": {
+            "en": "Force Charge",
+            "nl": "Force Charge (geforceerd laden)",
+            "de": "Zwangsladung"
+          }
+        },
+        {
+          "id": "6",
+          "label": {
+            "en": "Force Discharge",
+            "nl": "Force Discharge (geforceerd ontladen)",
+            "de": "Zwangsentladung"
+          }
+        },
+        {
+          "id": "7",
+          "label": {
+            "en": "Peak Shaving",
+            "nl": "Pieksturing",
+            "de": "Lastspitzenkappung"
+          }
+        },
+        {
+          "id": "8",
+          "label": {
+            "en": "Time of Use",
+            "nl": "Tijdafhankelijk",
+            "de": "Zeitsteuerung"
+          }
+        },
+        {
+          "id": "9",
+          "label": {
+            "en": "AI Mode",
+            "nl": "AI-modus",
+            "de": "KI-Modus"
+          }
+        }
+      ]
+    }
+  ]
+}

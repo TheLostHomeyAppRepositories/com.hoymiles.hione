@@ -1,0 +1,15 @@
+{
+  "type": "number",
+  "title": {
+    "en": "Reserve Force Discharge",
+    "nl": "Reserve Force Discharge",
+    "de": "Reserve Zwangsentladung"
+  },
+  "units": "%",
+  "insights": false,
+  "decimals": 0,
+  "getable": true,
+  "setable": false,
+  "uiComponent": "sensor",
+  "icon": "/assets/reserve-soc.svg"
+}

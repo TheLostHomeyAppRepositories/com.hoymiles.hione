@@ -3,11 +3,8 @@
 const { Driver } = require('homey');
 const HoymilesApi   = require('../../lib/HoymilesApi');
 const HoymilesLocal = require('../../lib/HoymilesLocal');
+const { CHARGE_MARGIN_PCT } = require('../../lib/prices/PricePlanner');
 const { discoverGateways, subnetBaseFromAddress } = require('../../lib/NetworkScan');
-
-// How far below the charge target the battery has to be before a forced charge
-// is worth entering at all.
-const CHARGE_NEEDED_MARGIN_PCT = 2;
 
 class HiOneDriver extends Driver {
 
@@ -271,6 +268,13 @@ class HiOneDriver extends Driver {
       this.homey.flow.getConditionCard('price_cheaper_refill_ahead'),
       async ({ device }) => Boolean((await plan(device)).cheaperRefillAhead),
     );
+    // The plan's own verdict for Self-Consumption: keep the charge for a dearer
+    // slot ahead (see PricePlanner.holdVerdict). Never true in a buy, sell or
+    // peak slot, so a Flow that holds on it cannot work against those.
+    registerListener(
+      this.homey.flow.getConditionCard('price_hold_now'),
+      async ({ device }) => Boolean((await plan(device)).holdNow),
+    );
     // Guards the Force Charge switch. Force Charge charges TO its target and
     // does nothing else: once the target is met the inverter sits idle and
     // ignores the sun, because only Self-Consumption routes surplus PV into the
@@ -278,7 +282,9 @@ class HiOneDriver extends Driver {
     // does not merely waste a mode write - it parks the battery through a sunny
     // afternoon while the surplus goes to the grid at the bare market price.
     // The margin keeps it out of Force Charge for a percent or two that is not
-    // worth the round trip, and matches the write tolerance of charge_to_plan.
+    // worth the round trip, and is the one the plan starts a buy moment at.
+    // Without a buy moment ahead the target is only where the battery is (or
+    // its reserve): nothing to charge for, whatever the difference.
     registerListener(
       this.homey.flow.getConditionCard('price_charge_needed'),
       async ({ device }) => {
@@ -288,7 +294,7 @@ class HiOneDriver extends Driver {
         }
         const soc = device.getCapabilityValue('measure_battery');
         if (!Number.isFinite(soc)) throw new Error(this.homey.__('errors.no_soc'));
-        return soc < answer.chargeTarget - CHARGE_NEEDED_MARGIN_PCT;
+        return !answer.targetIsCurrent && soc < answer.chargeTarget - CHARGE_MARGIN_PCT;
       },
     );
     registerListener(

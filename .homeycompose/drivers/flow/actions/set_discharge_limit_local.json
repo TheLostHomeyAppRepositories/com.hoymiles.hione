@@ -1,0 +1,31 @@
+{
+  "title": {
+    "en": "Limit discharge power (local, keeps mode)",
+    "nl": "Begrens ontlaadvermogen (lokaal, modus blijft)",
+    "de": "Entladeleistung begrenzen (lokal, Modus bleibt)"
+  },
+  "titleFormatted": {
+    "en": "Limit discharge power to [[limit]]% without changing the battery mode",
+    "nl": "Begrens ontlaadvermogen tot [[limit]]% zonder de batterijmodus te wijzigen",
+    "de": "Entladeleistung auf [[limit]] % begrenzen, ohne den Batteriemodus zu ändern"
+  },
+  "hint": {
+    "en": "Stops the battery discharging at 0%, without switching to Force Discharge. Use it to keep the battery from emptying into another load. Written straight to the stick over Modbus, so it takes about ten seconds instead of the minutes a cloud mode switch needs, and it keeps working without internet. Requires a local connection to the gateway.",
+    "nl": "Zet het ontladen stil op 0%, zonder naar Force Discharge te schakelen. Handig om te voorkomen dat de accu leegloopt in een andere verbruiker. Wordt rechtstreeks over Modbus naar de stick geschreven, dus dit werkt binnen ongeveer tien seconden in plaats van de minuten die een moduswissel via de cloud kost, en het blijft werken zonder internet. Vereist een lokale verbinding met de gateway.",
+    "de": "Stoppt bei 0 % das Entladen der Batterie, ohne in die Zwangsentladung zu schalten. Damit verhinderst du, dass sich die Batterie in einen anderen Verbraucher entleert. Wird direkt über Modbus auf den Stick geschrieben, dauert also etwa zehn Sekunden statt der Minuten eines Moduswechsels über die Cloud und funktioniert auch ohne Internet. Erfordert eine lokale Verbindung zum Gateway."
+  },
+  "args": [
+    {
+      "name": "limit",
+      "type": "number",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "title": {
+        "en": "Discharge limit (%)",
+        "nl": "Ontlaadgrens (%)",
+        "de": "Entladegrenze (%)"
+      }
+    }
+  ]
+}

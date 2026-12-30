@@ -1,0 +1,21 @@
+{
+  "type": "number",
+  "title": {
+    "en": "Battery mode (number)",
+    "nl": "Batterijmodus (nummer)",
+    "de": "Batteriemodus (Zahl)"
+  },
+  "desc": {
+    "en": "The battery mode as a number, so Insights can log it: 1 Self-Consumption, 2 Economy, 3 Backup, 4 Off-Grid, 5 Force Charge, 6 Force Discharge, 7 Peak Shaving, 8 Time of Use, 9 AI Mode.",
+    "nl": "De batterijmodus als getal, zodat Insights hem kan loggen: 1 Zelfconsumptie, 2 Economie, 3 Noodstroom, 4 Off-Grid, 5 Force Charge, 6 Force Discharge, 7 Pieksturing, 8 Tijdafhankelijk, 9 AI-modus.",
+    "de": "Der Batteriemodus als Zahl, damit Insights ihn aufzeichnen kann: 1 Eigenverbrauch, 2 Sparmodus, 3 Backup, 4 Inselbetrieb, 5 Zwangsladung, 6 Zwangsentladung, 7 Lastspitzenkappung, 8 Zeitsteuerung, 9 KI-Modus."
+  },
+  "decimals": 0,
+  "min": 0,
+  "max": 9,
+  "insights": true,
+  "getable": true,
+  "setable": false,
+  "uiComponent": null,
+  "icon": "/assets/battery.svg"
+}

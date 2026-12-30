@@ -1,0 +1,17 @@
+{
+  "type": "string",
+  "title": {
+    "en": "Lowest price at",
+    "nl": "Laagste prijs om",
+    "de": "Niedrigster Preis um"
+  },
+  "desc": {
+    "en": "When the quarter with the lowest price ahead starts (HH:MM); the earliest of equals.",
+    "nl": "Wanneer het kwartier met de laagste prijs vooruit begint (UU:MM); bij gelijke prijs het eerste.",
+    "de": "Wann die Viertelstunde mit dem niedrigsten Preis voraus beginnt (HH:MM); bei Gleichstand die früheste."
+  },
+  "getable": true,
+  "setable": false,
+  "uiComponent": "sensor",
+  "icon": "/assets/price-low.svg"
+}

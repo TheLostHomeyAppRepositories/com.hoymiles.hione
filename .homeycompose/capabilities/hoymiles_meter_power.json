@@ -1,0 +1,18 @@
+{
+  "type": "number",
+  "title": {
+    "en": "Grid Power Limit (peak shaving)",
+    "nl": "Netvermogensgrens (pieksturing)",
+    "de": "Netzleistungsgrenze (Lastspitzenkappung)"
+  },
+  "units": "W",
+  "min": 0,
+  "max": 50000,
+  "step": 100,
+  "decimals": 0,
+  "insights": false,
+  "getable": true,
+  "setable": true,
+  "uiComponent": "slider",
+  "icon": "/assets/grid.svg"
+}

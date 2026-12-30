@@ -1,0 +1,66 @@
+{
+  "title": {
+    "en": "Set reserve SOC of a specific mode",
+    "nl": "Stel reserve laadniveau van een specifieke modus in",
+    "de": "Reserve-SOC eines bestimmten Modus einstellen"
+  },
+  "titleFormatted": {
+    "en": "Set the [[mode]] reserve SOC to [[soc]]%",
+    "nl": "Zet de reserve van [[mode]] op [[soc]]%",
+    "de": "Reserve-SOC von [[mode]] auf [[soc]] % stellen"
+  },
+  "hint": {
+    "en": "Writes the reserved SOC of the mode you name, whether or not that mode is active. Local Modbus only: each mode keeps this value in its own register, so naming the mode addresses that register directly - the cloud can only ever write whichever mode is running. Use this to prepare a mode before switching to it, for example setting the Force Charge target while the station is still in Self-Consumption. Self-Consumption, Force Charge and Force Discharge have a known register; other modes are refused rather than redirected. Remember the value means opposite things: a discharge floor in Self-Consumption, a charge target in Force Charge - and as a floor it is not dependable (a battery set to 40 was seen discharging through it to 37). Be aware that in Self-Consumption this is not only a floor: the inverter also charges the battery UP to this level, from the grid when there is no sun. Setting it above the current state of charge therefore costs money at a high tariff, rather than merely holding energy back.",
+    "nl": "Schrijft de gereserveerde SOC van de modus die je noemt, of die modus nu actief is of niet. Alleen lokaal via Modbus: elke modus bewaart deze waarde in een eigen register, dus door de modus te noemen adresseer je dat register rechtstreeks - de cloud kan altijd alleen de draaiende modus wegschrijven. Handig om een modus voor te bereiden voordat je erheen schakelt, bijvoorbeeld het Force Charge-doel zetten terwijl je nog in Zelfconsumptie staat. Zelfconsumptie, Force Charge en Force Discharge hebben een bekend register; andere modi worden geweigerd in plaats van omgeleid. Let op dat de waarde per modus het tegenovergestelde betekent: een ondergrens voor ontladen in Zelfconsumptie, een laaddoel in Force Charge - en als ondergrens is hij niet betrouwbaar (een accu met 40 ingesteld liep er dwars doorheen tot 37). Let op dat dit in Zelfconsumptie niet alleen een ondergrens is: de omvormer laadt de accu ook TOT dit niveau op, uit het net als er geen zon is. Zet je hem boven de huidige laadtoestand, dan kost dat dus geld bij een hoog tarief, in plaats van alleen energie achterhouden.",
+    "de": "Schreibt den reservierten SOC des genannten Modus, egal ob dieser aktiv ist. Nur lokal über Modbus: Jeder Modus hält diesen Wert in einem eigenen Register, das Nennen des Modus spricht also genau dieses Register an - die Cloud kann immer nur den gerade laufenden Modus schreiben. Nutze das, um einen Modus vor dem Umschalten vorzubereiten, etwa das Ziel der Zwangsladung einzustellen, während die Station noch im Eigenverbrauch läuft. Eigenverbrauch, Zwangsladung und Zwangsentladung haben ein bekanntes Register; andere Modi werden abgelehnt statt umgeleitet. Denk daran, dass der Wert Gegensätzliches bedeutet: eine Entladeuntergrenze im Eigenverbrauch, ein Ladeziel in der Zwangsladung - und als Untergrenze ist er nicht verlässlich (eine auf 40 gestellte Batterie entlud hindurch bis 37). Beachte, dass dies im Eigenverbrauch nicht nur eine Untergrenze ist: Der Wechselrichter lädt die Batterie auch BIS zu diesem Stand auf, aus dem Netz, wenn keine Sonne scheint. Ein Wert über dem aktuellen Ladezustand kostet bei hohem Tarif also Geld, statt nur Energie zurückzuhalten."
+  },
+  "args": [
+    {
+      "name": "mode",
+      "type": "dropdown",
+      "title": {
+        "en": "Mode",
+        "nl": "Modus",
+        "de": "Modus"
+      },
+      "values": [
+        {
+          "id": "1",
+          "label": {
+            "en": "Self-Consumption",
+            "nl": "Eigen verbruik",
+            "de": "Eigenverbrauch"
+          }
+        },
+        {
+          "id": "5",
+          "label": {
+            "en": "Force Charge",
+            "nl": "Force Charge (geforceerd laden)",
+            "de": "Zwangsladung"
+          }
+        },
+        {
+          "id": "6",
+          "label": {
+            "en": "Force Discharge",
+            "nl": "Force Discharge (geforceerd ontladen)",
+            "de": "Zwangsentladung"
+          }
+        }
+      ]
+    },
+    {
+      "name": "soc",
+      "type": "number",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "title": {
+        "en": "Reserve SOC (%)",
+        "nl": "Reserve laadniveau (%)",
+        "de": "Reserve-SOC (%)"
+      }
+    }
+  ]
+}
